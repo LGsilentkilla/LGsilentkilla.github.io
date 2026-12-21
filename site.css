@@ -299,6 +299,18 @@ h1 .sub {
 
 .btn-ghost:hover { border-color: var(--muted); }
 
+.btn-gold {
+  background: rgba(217, 180, 106, 0.08);
+  border: 1px solid rgba(217, 180, 106, 0.55);
+  color: var(--gold);
+}
+
+.btn-gold:hover {
+  background: rgba(217, 180, 106, 0.16);
+  border-color: var(--gold);
+  color: #f1dda9;
+}
+
 /* Sections */
 section { padding: 4.5rem 0; }
 section + section { border-top: 1px solid var(--line); }
@@ -560,6 +572,24 @@ code {
   color: var(--muted);
 }
 
+.support {
+  max-width: 62ch;
+  margin: 2.8rem auto 0;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.support .eyebrow { margin-bottom: 0.9rem; }
+
+.support h3 {
+  margin: 0 0 0.6rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.support p { margin: 0 auto 1.6rem; }
+
 /* Footer */
 footer {
   padding: 2.2rem 0 2.6rem;
@@ -585,3 +615,5 @@ footer .legal {
   color: #8d857d;
   font-size: 0.8rem;
 }
+
+footer .legal a + a { margin-left: 0.15rem; }
