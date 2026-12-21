@@ -16,6 +16,8 @@ html { scroll-behavior: smooth; }
 
 html, body { margin: 0; padding: 0; }
 
+[id] { scroll-margin-top: 5rem; }
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -64,6 +66,46 @@ a { color: inherit; }
 
 .brand span { color: var(--red-bright); }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-toggle:hover { border-color: var(--muted); }
+
+.menu-bars { position: relative; display: block; width: 18px; height: 2px; }
+.menu-bars, .menu-bars::before, .menu-bars::after {
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.menu-bars::before, .menu-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  transition: transform 0.15s ease;
+}
+
+.menu-bars::before { top: -6px; }
+.menu-bars::after { top: 6px; }
+
+.menu-toggle[aria-expanded="true"] .menu-bars { background: transparent; }
+.menu-toggle[aria-expanded="true"] .menu-bars::before { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-bars::after { transform: translateY(-6px) rotate(-45deg); }
+
 nav {
   display: flex;
   gap: 1.15rem;
@@ -86,8 +128,20 @@ nav a {
 nav a:hover, nav a.on { color: var(--ink); }
 
 @media (max-width: 780px) {
-  .site-header .wrap { flex-direction: column; align-items: flex-start; }
-  nav { margin-left: 0; width: 100%; }
+  .site-header .wrap { flex-wrap: wrap; row-gap: 0; }
+  .menu-toggle { display: inline-flex; }
+  nav {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    margin: 0.55rem 0 0;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+    overflow-x: visible;
+  }
+  .site-header.nav-open nav { display: flex; }
+  nav a { padding: 0.6rem 0; font-size: 0.98rem; }
 }
 
 /* Hero and page header */
