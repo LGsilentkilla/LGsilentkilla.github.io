@@ -84,15 +84,19 @@
         </p>
         <div class="gallery">
           <figure class="shot">
-            <img src="images/great-red-dragon.png" width="400" height="250" loading="lazy" alt="The Great Red Dragon: a red, three-headed dragon with pale horns and spread wings">
-            <figcaption><strong>The Great Red Dragon</strong>The three-headed boss, from its in-game model.</figcaption>
+            <img id="great-red-dragon-img" src="images/great-red-dragon.png" width="400" height="250" loading="lazy" style="cursor:pointer" alt="The Great Red Dragon: a red, three-headed dragon with pale horns and spread wings">
+            <figcaption id="great-red-dragon-cap"><strong>The Great Red Dragon</strong>The three-headed boss, from its in-game model.</figcaption>
           </figure>
           <figure class="shot">
             <img src="images/beast-from-the-earth.png" width="480" height="300" loading="lazy" alt="The Beast from the Earth: a pale, lamb-headed figure in a black robe, with two gold stripes down the front">
             <figcaption><strong>The Beast from the Earth</strong>The False Shepherd, from its in-game model.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="images/man-of-sin-states.png" width="400" height="250" loading="lazy" alt="The Man of Sin in three battle states: normal, a crowned man in a black and gold robe; wounded, with a red wound across his brow; and the Beast from the Sea, a dark scaled beast with green markings">
+            <div style="display:grid;grid-template-columns:1fr 1fr 2fr;background:#0d0b0f">
+              <img src="images/man-of-sin-normal.png" width="120" height="300" loading="lazy" style="aspect-ratio:auto" alt="The Man of Sin, normal state: a crowned man in a black robe with gold trim">
+              <img src="images/man-of-sin-wounded.png" width="120" height="300" loading="lazy" style="aspect-ratio:auto" alt="The Man of Sin, wounded: the same figure with a red wound across his brow">
+              <img src="images/man-of-sin-beast-from-the-sea.png" width="200" height="250" loading="lazy" style="aspect-ratio:auto" alt="The Beast from the Sea: a dark, scaled beast with green markings and pale horns">
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr 2fr;padding:.45rem .3rem 0;text-align:center;font-size:.8rem;color:var(--muted)">
               <span>Normal</span><span>Wounded</span><span>Beast from the Sea</span>
             </div>
@@ -293,6 +297,30 @@
       <p class="legal"><a href="/#credits">Credits</a> · <a href="/#donate">Donate</a></p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var img = document.getElementById('great-red-dragon-img');
+      var cap = document.getElementById('great-red-dragon-cap');
+      if (!img || !cap) return;
+      var normal = { src: img.getAttribute('src'), alt: img.getAttribute('alt'), cap: 'The three-headed boss, from its in-game model.' };
+      var truth = {
+        src: 'images/great-red-dragon-true-form.png',
+        alt: 'The Great Red Dragon in his true form: a dark red dragon with a burning crown of rays',
+        cap: 'His true form: the dragon, the old serpent, which is the devil and Satan, from his in-game model.'
+      };
+      var preload = new Image();
+      preload.src = truth.src;
+      var shown = false;
+      img.addEventListener('click', function () {
+        shown = !shown;
+        var s = shown ? truth : normal;
+        img.src = s.src;
+        img.alt = s.alt;
+        cap.innerHTML = '<strong>The Great Red Dragon</strong>' + s.cap;
+      });
+    })();
+  </script>
 
 </body>
 </html>
