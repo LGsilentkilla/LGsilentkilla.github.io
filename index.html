@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/site.css">
   <script src="/embers.js" defer></script>
   <script src="/nav.js" defer></script>
+  <script src="/viewer.js" defer></script>
 </head>
 <body>
 
@@ -80,22 +81,23 @@
       <div class="wrap">
         <h2>Gallery</h2>
         <p class="section-intro">
-          Creatures and bosses, as their models appear in the game.
+          Creatures and bosses, as their models appear in the game. Click a picture to
+          see its model turn in 3D. Click the model to go back.
         </p>
         <div class="gallery">
           <figure class="shot">
-            <img id="great-red-dragon-img" src="images/great-red-dragon.png" width="400" height="250" loading="lazy" style="cursor:pointer" alt="The Great Red Dragon: a red, three-headed dragon with pale horns and spread wings">
+            <img id="great-red-dragon-img" src="images/great-red-dragon.png" data-model="great-red-dragon" width="400" height="250" loading="lazy" alt="The Great Red Dragon: a red, three-headed dragon with pale horns and spread wings">
             <figcaption id="great-red-dragon-cap"><strong>The Great Red Dragon</strong>The three-headed boss, from its in-game model.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="images/beast-from-the-earth.png" width="480" height="300" loading="lazy" alt="The Beast from the Earth: a pale, lamb-headed figure in a black robe, with two gold stripes down the front">
+            <img src="images/beast-from-the-earth.png" data-model="beast-from-the-earth" width="480" height="300" loading="lazy" alt="The Beast from the Earth: a pale, lamb-headed figure in a black robe, with two gold stripes down the front">
             <figcaption><strong>The Beast from the Earth</strong>The False Shepherd, from its in-game model.</figcaption>
           </figure>
           <figure class="shot">
             <div style="display:grid;grid-template-columns:1fr 1fr 2fr;background:#0d0b0f">
-              <img src="images/man-of-sin-normal.png" width="120" height="300" loading="lazy" style="aspect-ratio:auto" alt="The Man of Sin, normal state: a crowned man in a black robe with gold trim">
-              <img src="images/man-of-sin-wounded.png" width="120" height="300" loading="lazy" style="aspect-ratio:auto" alt="The Man of Sin, wounded: the same figure with a red wound across his brow">
-              <img src="images/man-of-sin-beast-from-the-sea.png" width="200" height="250" loading="lazy" style="aspect-ratio:auto" alt="The Beast from the Sea: a dark, scaled beast with green markings and pale horns">
+              <img src="images/man-of-sin-normal.png" data-model="man-of-sin-normal" data-cell="1" width="120" height="300" loading="lazy" style="aspect-ratio:auto" alt="The Man of Sin, normal state: a crowned man in a black robe with gold trim">
+              <img src="images/man-of-sin-wounded.png" data-model="man-of-sin-wounded" data-cell="1" width="120" height="300" loading="lazy" style="aspect-ratio:auto" alt="The Man of Sin, wounded: the same figure with a red wound across his brow">
+              <img src="images/man-of-sin-beast-from-the-sea.png" data-model="man-of-sin-beast-from-the-sea" data-cell="1" width="200" height="250" loading="lazy" style="aspect-ratio:auto" alt="The Beast from the Sea: a dark, scaled beast with green markings and pale horns">
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr 2fr;padding:.45rem .3rem 0;text-align:center;font-size:.8rem;color:var(--muted)">
               <span>Normal</span><span>Wounded</span><span>Beast from the Sea</span>
@@ -103,11 +105,11 @@
             <figcaption><strong>The Man of Sin</strong>His battle states, in order: normal, wounded, then the Beast from the Sea he becomes, from his in-game models.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="images/locust-of-the-abyss.png" width="480" height="300" loading="lazy" alt="Locust of the Abyss: a brown locust with a grey thorax, red eyes and spread wings">
+            <img src="images/locust-of-the-abyss.png" data-model="locust-of-the-abyss" width="480" height="300" loading="lazy" alt="Locust of the Abyss: a brown locust with a grey thorax, red eyes and spread wings">
             <figcaption><strong>Locust of the Abyss</strong>The locust from the pit, from its in-game model.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="images/abaddon.png" width="480" height="300" loading="lazy" alt="Abaddon, the Locust King: a tall, dark locust-like figure with cyan antennae, pale eyes and long claws">
+            <img src="images/abaddon.png" data-model="abaddon" width="480" height="300" loading="lazy" alt="Abaddon, the Locust King: a tall, dark locust-like figure with cyan antennae, pale eyes and long claws">
             <figcaption><strong>The Locust King</strong>Abaddon, the angel of the bottomless pit, from his in-game model.</figcaption>
           </figure>
         </div>
@@ -303,21 +305,25 @@
       var img = document.getElementById('great-red-dragon-img');
       var cap = document.getElementById('great-red-dragon-cap');
       if (!img || !cap) return;
-      var normal = { src: img.getAttribute('src'), alt: img.getAttribute('alt'), cap: 'The three-headed boss, from its in-game model.' };
+      var normal = { src: 'images/great-red-dragon.png', alt: 'The Great Red Dragon: a red, three-headed dragon with pale horns and spread wings', model: 'great-red-dragon', cap: 'The three-headed boss, from its in-game model.' };
       var truth = {
         src: 'images/great-red-dragon-true-form.png',
         alt: 'The Great Red Dragon in his true form: a dark red dragon with a burning crown of rays',
+        model: 'great-red-dragon-true-form',
         cap: 'His true form: the dragon, the old serpent, which is the devil and Satan, from his in-game model.'
       };
       var preload = new Image();
       preload.src = truth.src;
       var shown = false;
-      img.addEventListener('click', function () {
+      cap.style.cursor = 'pointer';
+      cap.addEventListener('click', function () {
         shown = !shown;
         var s = shown ? truth : normal;
         img.src = s.src;
         img.alt = s.alt;
+        img.setAttribute('data-model', s.model);
         cap.innerHTML = '<strong>The Great Red Dragon</strong>' + s.cap;
+        if (window.CreatureViewer) window.CreatureViewer.refresh(img);
       });
     })();
   </script>
