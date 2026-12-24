@@ -191,7 +191,6 @@
       if (pz < minz) minz = pz; if (pz > maxz) maxz = pz;
     }
     var cx = (minx + maxx) / 2, cyy = (miny + maxy) / 2, cz = (minz + maxz) / 2;
-    var radius = Math.sqrt((maxx - minx) * (maxx - minx) + (maxy - miny) * (maxy - miny) + (maxz - minz) * (maxz - minz)) / 2 || 1;
 
     return {
       positions: new Float32Array(pos),
@@ -199,8 +198,7 @@
       texcoords: new Float32Array(uvs),
       indices: n > 65535 ? new Uint32Array(idx) : new Uint16Array(idx),
       count: idx.length,
-      center: [cx, cyy, cz],
-      scale: 0.86 / radius
+      center: [cx, cyy, cz]
     };
   }
 
@@ -223,7 +221,7 @@
     st.textContent =
       '.shot img[data-model]{cursor:pointer}' +
       '.cv3d{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0d0b0f;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
-      '.cv3d.cv3d-cell{aspect-ratio:auto;height:100%}' +
+      '.cv3d.cv3d-cell{aspect-ratio:auto}' +
       '.cv3d.cv3d-drag{cursor:grabbing}';
     document.head.appendChild(st);
   }
@@ -237,10 +235,10 @@
     if (!gl) { gl = null; canvas = null; return false; }
     var vs =
       'attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;' +
-      'uniform mat3 uRot;uniform vec3 uCenter;uniform float uScale;' +
+      'uniform mat3 uRot;uniform vec3 uCenter;uniform float uK;uniform float uAspect;' +
       'varying vec2 vUv;varying float vBright;' +
-      'void main(){vec3 p=(aPos-uCenter)*uScale;vec3 r=uRot*p;' +
-      'gl_Position=vec4(r.x,r.y,-r.z,1.0);' +
+      'void main(){vec3 p=aPos-uCenter;vec3 r=uRot*p;' +
+      'gl_Position=vec4(r.x*uK/uAspect,r.y*uK,-r.z*uK,1.0);' +
       'vec3 n=normalize(uRot*aNor);' +
       'float b=0.64+0.50*max(0.0,dot(n,normalize(vec3(0.45,0.8,-0.6))));' +
       'vBright=min(b,1.08);vUv=aUv;}';
@@ -260,7 +258,8 @@
     loc.uv = gl.getAttribLocation(prog, 'aUv');
     loc.rot = gl.getUniformLocation(prog, 'uRot');
     loc.center = gl.getUniformLocation(prog, 'uCenter');
-    loc.scale = gl.getUniformLocation(prog, 'uScale');
+    loc.k = gl.getUniformLocation(prog, 'uK');
+    loc.aspect = gl.getUniformLocation(prog, 'uAspect');
     loc.tex = gl.getUniformLocation(prog, 'uTex');
     gl.enableVertexAttribArray(loc.pos);
     gl.enableVertexAttribArray(loc.nor);
@@ -316,6 +315,26 @@
     return p;
   }
 
+  /* Scale the model so that, at the current angle, its wider side fills 86% of
+     the view. The fit follows the turn, so the model stays large and never
+     leaves the frame. */
+  function fitScale(geo, aspect, r00, r01, r02, r10, r11, r12) {
+    var p = geo.positions, c = geo.center, n = p.length / 3;
+    var hx = 0, hy = 0;
+    for (var i = 0; i < n; i++) {
+      var x = p[i * 3] - c[0], y = p[i * 3 + 1] - c[1], z = p[i * 3 + 2] - c[2];
+      var rx = r00 * x + r01 * y + r02 * z;
+      var ry = r10 * x + r11 * y + r12 * z;
+      if (rx < 0) rx = -rx;
+      if (ry < 0) ry = -ry;
+      if (rx > hx) hx = rx;
+      if (ry > hy) hy = ry;
+    }
+    var ax = hx / aspect;
+    var m = ax > hy ? ax : hy;
+    return m > 1e-6 ? 0.86 / m : 1;
+  }
+
   function draw() {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(13 / 255, 11 / 255, 15 / 255, 1);
@@ -328,10 +347,13 @@
     var r10 = sp * sy, r11 = cp, r12 = -sp * cy;
     var r20 = -cp * sy, r21 = sp, r22 = cp * cy;
     var mat = new Float32Array([r00, r10, r20, r01, r11, r21, r02, r12, r22]);
+    var aspect = canvas.width / Math.max(1, canvas.height);
+    var k = fitScale(model.geo, aspect, r00, r01, r02, r10, r11, r12);
     gl.useProgram(prog);
     gl.uniformMatrix3fv(loc.rot, false, mat);
     gl.uniform3fv(loc.center, model.geo.center);
-    gl.uniform1f(loc.scale, model.geo.scale);
+    gl.uniform1f(loc.k, k);
+    gl.uniform1f(loc.aspect, aspect);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, model.tex);
     gl.uniform1i(loc.tex, 0);
@@ -364,7 +386,7 @@
     dragging = false;
     if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
     if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
-    if (canvas) canvas.className = 'cv3d';
+    if (canvas) { canvas.className = 'cv3d'; canvas.style.height = ''; }
     img.style.display = '';
   }
 
@@ -374,7 +396,9 @@
     closeViewer();
     if (!ensureGL()) return;
     var cell = img.getAttribute('data-cell') === '1';
+    var rect = img.getBoundingClientRect();
     canvas.className = 'cv3d' + (cell ? ' cv3d-cell' : '');
+    canvas.style.height = cell && rect.height > 0 ? rect.height + 'px' : '';
     canvas.setAttribute('aria-label', (img.alt || 'Creature model') + ' Drag to turn it. Click to go back to the picture.');
     img.style.display = 'none';
     img.parentNode.insertBefore(canvas, img);
