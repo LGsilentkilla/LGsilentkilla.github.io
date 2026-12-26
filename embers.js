@@ -19,17 +19,21 @@
 
   function makeEmber(initial) {
     var r = 0.7 + Math.random() * 1.8;
+    var vy = -(18 + Math.random() * 55) * (1.2 - r / 4);
+    var maxLife = 5 + Math.random() * 6;
+    // Kindle at any height, and a little below the edge: starting them all at the bottom made them crowd there.
+    var reach = initial ? 0 : -vy * maxLife * 0.5;
     return {
       x: Math.random() * w,
-      y: initial ? Math.random() * h : h + 6 + Math.random() * 24,
+      y: Math.random() * (h + reach),
       r: r,
       vx: (Math.random() - 0.5) * 14,
-      vy: -(18 + Math.random() * 55) * (1.2 - r / 4),
+      vy: vy,
       wobble: 8 + Math.random() * 22,
       phase: Math.random() * Math.PI * 2,
       freq: 0.6 + Math.random() * 1.4,
       life: 0,
-      maxLife: 5 + Math.random() * 6,
+      maxLife: maxLife,
       color: COLORS[(Math.random() * COLORS.length) | 0],
       flick: 0.55 + Math.random() * 0.45
     };
