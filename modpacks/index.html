@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css?v=2">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js" defer></script>
 </head>
@@ -26,6 +26,7 @@
         <a href="/faith/">Faith</a>
         <a href="/bosses/">Bosses</a>
         <a href="/alchemy/">Alchemy</a>
+        <a href="/items/">Items</a>
         <a href="/gear/">Gear</a>
         <a href="/world/">World</a>
         <a href="/install/">Install</a>
@@ -72,13 +73,23 @@
         </table>
 
         <h2>Server configuration</h2>
-        <p>The server configuration lets you customize:</p>
-        <ul>
-          <li>Apocalypse progression speed.</li>
-          <li>Boss requirements for starting the apocalypse.</li>
-          <li>Boss and creature difficulty.</li>
-          <li>Other gameplay parameters.</li>
-        </ul>
+        <p>Edit <code>primordial_awakening-server.toml</code> in the server config folder.</p>
+        <table class="req-table data settings">
+          <thead>
+            <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>enabled</code></td><td><code>true</code></td><td>The apocalypse moves on by itself. Off, only commands move it.</td></tr>
+            <tr><td><code>dayMultiplier</code></td><td><code>1.0</code></td><td>How long each stage lasts. From 0.05 to 20. At 1.0, about 100 days in all.</td></tr>
+            <tr><td><code>requireMilestones</code></td><td><code>true</code></td><td>Stages also wait for <a href="/apocalypse/#stages">advancements</a>.</td></tr>
+            <tr><td><code>requireRoster</code></td><td><code>true</code></td><td>Bosses must be beaten before it can begin.</td></tr>
+            <tr><td><code>roster</code></td><td>See below</td><td>Which creatures, and how many.</td></tr>
+            <tr><td><code>health</code></td><td><code>600</code></td><td>The Beast from the Earth’s health.</td></tr>
+            <tr><td><code>damageMultiplier</code></td><td><code>1.0</code></td><td>The strength of his blows.</td></tr>
+            <tr><td><code>highPlaceOneIn</code></td><td><code>220</code></td><td>How rare high places are. Higher is rarer.</td></tr>
+          </tbody>
+        </table>
+        <p>The roster takes any creature, including ones from other mods. Write each as <code>entity_id=count</code>. The default is the Ender Dragon 1, the Wither 1, the Elder Guardian 3, the Warden 1, the Evoker 1 and the Ravager 1.</p>
 
         <h2>Customizing prayers and terms</h2>
         <p>

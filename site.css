@@ -127,7 +127,7 @@ nav a {
 
 nav a:hover, nav a.on { color: var(--ink); }
 
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   .site-header .wrap { flex-wrap: wrap; row-gap: 0; }
   .menu-toggle { display: inline-flex; }
   nav {
@@ -661,3 +661,54 @@ footer .legal a + a { margin-left: 0.15rem; }
 .gallery-title { margin: 2.4rem 0 1rem; }
 .article .gallery { margin: 1.2rem 0 1.6rem; }
 #update .note { margin-top: 1.4rem; }
+
+/* Item and data tables */
+.req-table.data th { width: auto; }
+.req-table.data thead th { color: var(--gold); font-size: 0.82rem; letter-spacing: 0.04em; }
+.req-table.data td { color: #cfc8be; }
+.req-table.data td:first-child { color: var(--ink); }
+.req-table.stages { table-layout: fixed; }
+.req-table.stages thead th:first-child { width: 18%; }
+.req-table.stages thead th:last-child { width: 34%; }
+.req-table.items { table-layout: fixed; }
+.req-table.items th { width: 34%; color: var(--ink); }
+
+.item-icon {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+
+.item-icon.model { width: 40px; height: 40px; margin: -4px calc(0.75rem - 4px) -4px -4px; image-rendering: auto; }
+
+.req-table.items th span:last-child {
+  display: inline-block;
+  max-width: calc(100% - 50px);
+  vertical-align: middle;
+}
+
+.req-table.wash { table-layout: fixed; }
+.req-table.wash td span:last-child { display: inline-block; max-width: calc(100% - 50px); vertical-align: middle; }
+
+.unclean {
+  margin-right: 0.35rem;
+  color: var(--red-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.req-table.data a { color: var(--gold); text-underline-offset: 3px; }
+
+@media (max-width: 780px) {
+  .req-table.data th, .req-table.data td { padding: 0.7rem 0.65rem; }
+  .req-table.settings td code { padding: 0; border: 0; background: none; white-space: nowrap; font-size: 0.76rem; }
+  .req-table.items th, .req-table.items td { display: block; width: 100%; }
+  .req-table.items th { padding-bottom: 0.2rem; border-bottom: 0; }
+  .req-table.items td { padding-top: 0.2rem; }
+  .req-table.items td:first-child { color: #cfc8be; }
+}

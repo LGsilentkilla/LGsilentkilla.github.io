@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loot, Armour and Enchantments — Maranatha: The End of Days</title>
-  <meta name="description" content="Boss rewards, unclean items, the Armour of God, and holy enchantments in Maranatha: The End of Days.">
+  <title>Armour, Weapons and Enchantments — Maranatha: The End of Days</title>
+  <meta name="description" content="The Armour of God, the holy weapons, and every holy enchantment in Maranatha: The End of Days.">
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css?v=2">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js" defer></script>
 </head>
@@ -26,6 +26,7 @@
         <a href="/faith/">Faith</a>
         <a href="/bosses/">Bosses</a>
         <a href="/alchemy/">Alchemy</a>
+        <a href="/items/">Items</a>
         <a class="on" href="/gear/">Gear</a>
         <a href="/world/">World</a>
         <a href="/install/">Install</a>
@@ -40,54 +41,83 @@
       <div class="wrap">
         <p class="crumbs"><a href="/">Home</a><i>/</i><a href="/#mechanics">Mechanics</a><i>/</i>Gear</p>
         <span class="eyebrow">Mechanic</span>
-        <h1>Loot, Armour and Enchantments</h1>
+        <h1>Armour, Weapons and Enchantments</h1>
         <p class="lead">
-          Defeating supernatural creatures and bosses rewards you with unique spoils. Every
-          major encounter has its own rewards, including powerful items with distinctive
-          abilities.
+          Blessed armour, holy weapons, enchantments, and the sword left after the last battle.
         </p>
       </div>
     </div>
 
     <article class="article">
       <div class="wrap">
-        <h2>Rewards from major encounters</h2>
-        <p>Examples from the mod include:</p>
-        <div class="grid">
-          <div class="card">
-            <h3>A sceptre</h3>
-            <p>Capable of creating an illusion of yourself.</p>
-          </div>
-          <div class="card">
-            <h3>A sting</h3>
-            <p>Can hold back death.</p>
-          </div>
-          <div class="card">
-            <h3>A breastplate</h3>
-            <p>Allows you to charge through crowds.</p>
-          </div>
-          <div class="card">
-            <h3>A lamp</h3>
-            <p>Burns even beneath the sea.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <span class="label">Unclean items</span>
-          <p>Some items are unclean when obtained. They must first be washed with Holy Water.</p>
+        <div class="callout gold">
+          <span class="label">Looking for drops?</span>
+          <p>What each boss and creature leaves behind is on <a href="/items/">Drops and Items</a>.</p>
         </div>
 
-        <h2>The Armour of God</h2>
-        <p>
-          Inspired by Ephesians 6, the Armour of God introduces a dedicated set of blessed
-          equipment.
-        </p>
-        <ul>
-          <li>Bless the armor through a cleric.</li>
-          <li>Discover new holy enchantments.</li>
-          <li>Unlock additional equipment effects and abilities.</li>
-        </ul>
+        <h2 id="armour">The Armour of God</h2>
+        <p>Ephesians 6, in netherite. Hold the piece in your main hand and Holy Water, a bucket or a splash potion, in your off hand. Then sneak and use a cleric. The piece keeps its enchantments. Clerics refuse the Marked.</p>
+        <table class="req-table data">
+          <thead>
+            <tr><th>Bless this</th><th>To get</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Netherite helmet</td><td>Helmet of Salvation</td><td>Has Vigil.</td></tr>
+            <tr><td>Netherite chestplate</td><td>Breastplate of Justice</td><td>Has Resist III. You take 15% less harm from the spirits of wickedness. A cleric can fit an elytra to it.</td></tr>
+            <tr><td>Netherite leggings</td><td>Girdle of Truth</td><td>Has Discernment.</td></tr>
+            <tr><td>Netherite boots</td><td>Sandals of Peace</td><td>Has Lamp. The spirits near you cannot slow or tire you.</td></tr>
+            <tr><td>Shield + netherite ingot</td><td>Shield of Faith</td><td>Puts out fireballs, and halves the dragon’s breath.</td></tr>
+            <tr><td>Netherite sword</td><td>Sword of the Spirit</td><td>Has Cast Out III. 25% more damage to the spirits of wickedness.</td></tr>
+            <tr><td>Bow + netherite ingot</td><td>Bow of Jonathan</td><td>Arrows fly straight, and strike the spirits of wickedness 50% harder.</td></tr>
+            <tr><td>Mace + netherite ingot</td><td>Hammer of the Word</td><td>40% more damage to the spirits of wickedness, and knocks fliers out of the air.</td></tr>
+          </tbody>
+        </table>
+        <p>Wear all four armour pieces, and Darkness and Blindness cannot touch you.</p>
+        <div class="callout gold">
+          <span class="label">Spirits of wickedness</span>
+          <p>The dragon, the beasts, Abaddon, demons and false preachers. Against anything else, this gear is ordinary.</p>
+        </div>
 
-        <h2>The Sword of Saint Michael</h2>
+        <h2 id="weapons">The holy weapons</h2>
+        <table class="req-table data items">
+          <tbody>
+            <tr><th><img class="item-icon" src="/images/items/sling_of_david.png" width="32" height="32" loading="lazy" alt=""><span>Sling of David</span></th><td>Craft it from 2 string and 1 leather. It throws cobblestone or flint, and does double damage to anything over two and a half blocks tall.</td></tr>
+            <tr><th><img class="item-icon" src="/images/items/rod_of_aaron.png" width="32" height="32" loading="lazy" alt=""><span>Rod of Aaron</span></th><td>Have a cleric bless a blaze rod. Raise it to swallow magic within 16 blocks, such as evoker fangs and vexes. It rests for 10 seconds.</td></tr>
+            <tr><th><span class="item-icon"></span><span>Trumpet of Gideon</span></th><td>Have a cleric bless a goat horn. Within 24 blocks, lesser spirits and illagers turn on each other. It rests for 30 seconds.</td></tr>
+            <tr><th><span class="item-icon"></span><span>Spear of Phinehas</span></th><td>Have a cleric bless a trident, with a netherite ingot. It strikes fliers down and pins them for 3 seconds.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="enchantments">Holy enchantments</h2>
+        <p>Find these at the enchanting table, in books, from villagers and in loot. They go on ordinary gear too. They work only against the spirits of wickedness, and do nothing for the Marked.</p>
+        <table class="req-table data">
+          <thead>
+            <tr><th>Enchantment</th><th>Goes on</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cast Out&nbsp;I–&#8288;III</td><td>Swords, axes</td><td>Lesser spirits below 10%, 20% or 30% health are cast out. The Possessed become villagers again.</td></tr>
+            <tr><td>Straight Path&nbsp;I–&#8288;II</td><td>Bows, crossbows</td><td>Your arrows fall only half, or a fifth, as much.</td></tr>
+            <tr><td>Resist&nbsp;I–&#8288;III</td><td>Chestplates</td><td>One that strikes you is thrown back, and leaves you alone for 1, 2 or 3 seconds.</td></tr>
+            <tr><td>Lamp&nbsp;I</td><td>Boots</td><td>The ground about your feet is lit under the dark sky.</td></tr>
+            <tr><td>Vigil&nbsp;I</td><td>Helmets</td><td>One that hunts you glows for 4 seconds, and you feel a heartbeat. Not with Discernment.</td></tr>
+            <tr><td>Discernment&nbsp;I</td><td>Helmets</td><td>Hidden deceivers glow within 24 blocks. Not with Vigil.</td></tr>
+            <tr><td>Salt&nbsp;I–&#8288;III</td><td>Swords, axes</td><td>What you wound cannot heal for 2, 4 or 6 seconds.</td></tr>
+            <tr><td>Live Coal&nbsp;I–&#8288;II</td><td>Weapons, bows, crossbows, tridents</td><td>Holy fire for 4 seconds, even on what does not burn. Not with Fire Aspect or Flame.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="thy-will">Thy Will Be Done</h2>
+        <p>After the Seventh Vial, wear all four pieces of the Armour of God and kneel by a Blessed Lectern for 3 seconds. You must not bear the Mark. If you accept, the armour is changed for the last battle.</p>
+        <table class="req-table data items">
+          <tbody>
+            <tr><th><img class="item-icon" src="/images/items/crown_of_hope.png" width="32" height="32" loading="lazy" alt=""><span>Crown of Hope</span></th><td>Worn on the head.</td></tr>
+            <tr><th><img class="item-icon" src="/images/items/breastplate_of_faith_and_charity.png" width="32" height="32" loading="lazy" alt=""><span>Breastplate of Faith and Charity</span></th><td>Worn on the chest.</td></tr>
+            <tr><th><img class="item-icon" src="/images/items/linen_of_truth.png" width="32" height="32" loading="lazy" alt=""><span>Linen of Truth</span></th><td>Worn on the legs.</td></tr>
+            <tr><th><img class="item-icon" src="/images/items/sandals_of_the_eagle.png" width="32" height="32" loading="lazy" alt=""><span>Sandals of the Eagle</span></th><td>Worn on the feet. Press <strong>V</strong> to dash.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="sword">The Sword of Saint Michael</h2>
         <p>
           The sword is left in the ground after the last battle. Use it on the ground and a
           pit opens. Tendrils rise around each enemy, up to eight, crush it and drag it down.
@@ -105,13 +135,6 @@
           They are stronger than netherite, until you are weak.
           <a href="/babylon/#gift">Read what it costs.</a>
         </p>
-
-        <h2>Who drops the rewards</h2>
-        <p>
-          Every major encounter has its own rewards. That includes the Great Red Dragon, the
-          Beast from the Sea, the Beast from the Earth, and Abaddon. See
-          <a href="/bosses/">Creatures and Bosses</a> for what each one is.
-        </p>
       </div>
     </article>
 
@@ -119,6 +142,12 @@
       <div class="wrap">
         <h2>Related pages</h2>
         <div class="grid">
+          <a class="card page-card" href="/items/">
+            <span class="tag">Mechanic</span>
+            <h3>Drops and Items</h3>
+            <p>What every boss and creature drops, and what each item does.</p>
+            <span class="more">Read page →</span>
+          </a>
           <a class="card page-card" href="/bosses/">
             <span class="tag">Mechanic</span>
             <h3>Creatures and Bosses</h3>

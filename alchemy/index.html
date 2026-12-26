@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css?v=2">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js" defer></script>
 </head>
@@ -26,6 +26,7 @@
         <a href="/faith/">Faith</a>
         <a href="/bosses/">Bosses</a>
         <a class="on" href="/alchemy/">Alchemy</a>
+        <a href="/items/">Items</a>
         <a href="/gear/">Gear</a>
         <a href="/world/">World</a>
         <a href="/install/">Install</a>
@@ -50,51 +51,74 @@
 
     <article class="article">
       <div class="wrap">
-        <h2>Holy Water</h2>
+        <h2 id="cross">The Purification Cross</h2>
         <ul>
-          <li>Purify blood to create Holy Water.</li>
-          <li>Brew Holy Water into splash potions.</li>
-          <li>Watch the undead burn, crumble, or be stripped to the bone when they meet Holy Water.</li>
+          <li>Craft a Wooden Cross from 4 sticks around 1 white wool.</li>
+          <li>Lay it in Holy Water, or give it to a cleric with 1 emerald. It becomes a Purification Cross.</li>
+          <li>Drop it into blood, and the blood around it turns into Holy Water. Each block uses 1 of its 64 durability.</li>
+          <li>Put it back in Holy Water to restore it.</li>
         </ul>
 
-        <h2>Holy Stone, Brimstone and blood</h2>
-        <div class="grid">
-          <div class="card">
-            <span class="tag">Holy Stone</span>
-            <h3>A foundation for holy ground</h3>
-            <p>Combine lava and Holy Water to create Holy Stone. Use it to consecrate holy ground and make a sanctuary.</p>
-          </div>
-          <div class="card">
-            <span class="tag">Brimstone</span>
-            <h3>A tainted material</h3>
-            <p>Taint blood to produce Brimstone. Profanum, a counterfeit place of refuge, is made from brimstone.</p>
-          </div>
-          <div class="card">
-            <span class="tag">Blood</span>
-            <h3>Skeletons into zombies</h3>
-            <p>Use blood to reconstruct skeletons into zombies.</p>
-          </div>
-        </div>
+        <h2 id="mixing">What makes what</h2>
+        <table class="req-table data">
+          <thead>
+            <tr><th>Mix</th><th>To get</th><th>Used for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Blood + Purification Cross</td><td>Holy Water</td><td>Washing, blessing and brewing</td></tr>
+            <tr><td>Holy Water + lava</td><td>Holy Stone</td><td>The corners of a <a href="/faith/#sanctuary">sanctuary</a></td></tr>
+            <tr><td>Blood + bitter water</td><td>Tainted blood</td><td>Brimstone, and one summoning</td></tr>
+            <tr><td>Tainted blood + lava</td><td>Brimstone</td><td>The corners of a Profanum</td></tr>
+            <tr><td>Bitter water + lava</td><td>Block of Wormwood Crystal</td><td>Growing crystals</td></tr>
+            <tr><td>8 glass around a Holy Water bucket</td><td>8 Holy Glass</td><td>Stops Bitter blocks spreading. You keep the bucket.</td></tr>
+          </tbody>
+        </table>
 
-        <h2>Wormwood Crystals</h2>
-        <p>
-          Allow bitter water to crystallize into Wormwood Crystals. Out in the world,
-          crystals can grow in bitter pools.
-        </p>
+        <h2 id="brewing">Brewing</h2>
+        <table class="req-table data">
+          <thead>
+            <tr><th>In the bottle</th><th>Add</th><th>To get</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Splash Water Bottle</td><td>Holy Water bucket</td><td>Splash Potion of Holy Water</td></tr>
+            <tr><td>Splash Water Bottle</td><td>Tainted blood bucket</td><td>Splash Potion of Tainted Blood</td></tr>
+            <tr><td>Bottle of Bitter Water</td><td>Gunpowder</td><td>Splash Bottle of Bitter Water</td></tr>
+          </tbody>
+        </table>
+        <p>Bitter water poisons you if you drink it, and the poison can kill.</p>
 
-        <h2>Washing unclean items</h2>
-        <p>
-          Some items are unclean when you obtain them. They must first be washed with Holy
-          Water before you can use them.
-        </p>
+        <h2 id="holy-water">What Holy Water does</h2>
+        <ul>
+          <li>It burns the undead until they crumble.</li>
+          <li>A splash, or 5 seconds in a pool, frees one of the Possessed. The villager comes back.</li>
+          <li>A splash stuns the Great Red Dragon for 10 seconds.</li>
+          <li>It spreads into ordinary water, but grows weaker as it goes.</li>
+          <li>It undoes a Profanum when it touches one of the Brimstone corners.</li>
+          <li>It washes <a href="/items/#washing">unclean items</a>.</li>
+        </ul>
 
-        <div class="callout">
-          <span class="label">More than one use</span>
-          <p>
-            These materials also introduce new crafting, building and resource-gathering
-            opportunities.
-          </p>
-        </div>
+        <h2 id="flesh">Flesh and bone</h2>
+        <p>Some zombies that meet Holy Water are stripped to the bone and become skeletons. Skeletons left standing in blood become zombies. Tainted blood does it faster.</p>
+
+        <h2 id="bitter">Bitter water</h2>
+        <p>The Third Trumpet turns waters bitter. Put a log in, and the water within 4 blocks turns sweet again, as at Marah (Exodus 15:25). Next to a Block of Wormwood Crystal, bitter water grows into crystals.</p>
+
+        <h2 id="clerics">What clerics trade</h2>
+        <table class="req-table data">
+          <thead>
+            <tr><th>Cleric</th><th>You give</th><th>You get</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Novice</td><td>1 Wooden Cross + 1 emerald</td><td>1 Purification Cross</td></tr>
+            <tr><td>Novice</td><td>6 emeralds</td><td>1 Purification Cross</td></tr>
+            <tr><td>Apprentice</td><td>1 water bucket + 2 emeralds</td><td>1 Holy Water bucket</td></tr>
+            <tr><td>Journeyman</td><td>3 Wormwood Crystals</td><td>1 emerald</td></tr>
+            <tr><td>Expert</td><td>1 Holy Water bucket + 3 emeralds</td><td>3 Splash Potions of Holy Water</td></tr>
+            <tr><td>Master</td><td>8 emeralds</td><td>4 Holy Stone</td></tr>
+            <tr><td>Master</td><td>1 emerald</td><td>2 Bread of Offering</td></tr>
+          </tbody>
+        </table>
+        <p>Clerics never make these trades with the Marked.</p>
       </div>
     </article>
 
@@ -110,8 +134,8 @@
           </a>
           <a class="card page-card" href="/gear/">
             <span class="tag">Mechanic</span>
-            <h3>Loot, Armour and Enchantments</h3>
-            <p>Unclean items, boss rewards, and the Armour of God.</p>
+            <h3>Armour, Weapons and Enchantments</h3>
+            <p>The Armour of God, the holy weapons, and eight enchantments.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/world/">
