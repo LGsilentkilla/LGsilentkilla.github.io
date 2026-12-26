@@ -9,7 +9,7 @@
     'great-red-dragon-true-form': { gecko: true, geo: '/models/great-red-dragon-true-form.geo.json', tex: '/models/great-red-dragon-true-form.png', glow: '/models/great-red-dragon-true-form-glow.png', yaw: 203, pitch: 12 },
     'beast-from-the-earth': { gecko: true, geo: '/models/beast-from-the-earth.geo.json', tex: '/models/beast-from-the-earth.png', glow: '/models/beast-from-the-earth-glow.png', hide: ['left_flame', 'right_flame', 'baton'], yaw: 208, pitch: 10 },
     'man-of-sin-normal': { gecko: true, geo: '/models/man-of-sin.geo.json', tex: '/models/man-of-sin.png', glow: '/models/man-of-sin-glow.png', hide: ['wound'], hidePrefix: ['true_'], yaw: 152, pitch: 10 },
-    'man-of-sin-wounded': { gecko: true, geo: '/models/man-of-sin.geo.json', tex: '/models/man-of-sin.png', glow: '/models/man-of-sin-glow.png', hidePrefix: ['true_'], yaw: 152, pitch: 10 },
+    'man-of-sin-wounded': { gecko: true, geo: '/models/man-of-sin.geo.json', tex: '/models/man-of-sin.png', glow: '/models/man-of-sin-glow.png', yaw: 152, pitch: 10 },
     'man-of-sin-beast-from-the-sea': { gecko: true, geo: '/models/beast-from-the-sea.geo.json', tex: '/models/beast-from-the-sea.png', glow: '/models/beast-from-the-sea-glow.png', yaw: 222, pitch: 14 },
     'locust-of-the-abyss': { gecko: true, geo: '/models/locust-of-the-abyss.geo.json', tex: '/models/locust-of-the-abyss.png', glow: '/models/locust-of-the-abyss-glow.png', yaw: 218, pitch: 18 },
     'abaddon': { gecko: true, geo: '/models/abaddon.geo.json', tex: '/models/abaddon.png', glow: '/models/abaddon-glow.png', hide: ['stream', 'orbit'], yaw: 196, pitch: 12 },

@@ -27,6 +27,6 @@
   });
 
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 900) setOpen(false);
+    if (window.innerWidth > 980) setOpen(false);
   });
 })();
