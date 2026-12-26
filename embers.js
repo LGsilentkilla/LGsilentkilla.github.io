@@ -50,7 +50,10 @@
   }
 
   function step(dt, t) {
-    ctx.clearRect(0, 0, w, h);
+    // Clear every real pixel: at 125% or 175% display scaling the last row is only partly inside w x h, and light stayed in it.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (var i = 0; i < embers.length; i++) {
       var e = embers[i];
       e.life += dt;
