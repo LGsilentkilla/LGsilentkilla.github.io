@@ -8,9 +8,10 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css?v=2">
+  <link rel="stylesheet" href="/site.css?v=3">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js" defer></script>
+  <script src="/viewer.js?v=2" defer></script>
 </head>
 <body>
 
@@ -68,6 +69,43 @@
           </tbody>
         </table>
 
+        <h2 id="in-3d">In 3D</h2>
+        <p>Click a picture to turn the item. Click it again to go back.</p>
+        <div class="gallery" data-viewer>
+          <figure class="shot">
+            <img src="/images/items3d/sword-of-saint-michael.png" data-model="sword-of-saint-michael" width="800" height="500" loading="lazy" alt="A broad sword with a golden cross for a hilt and a pale, burning blade">
+            <figcaption><strong>Sword of Saint Michael</strong>The hilt is a cross. The blade is a tear in heaven.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/thy-will-be-done.png" data-model="thy-will-be-done" width="800" height="500" loading="lazy" alt="White linen and gold armour with a golden crown">
+            <figcaption><strong>Thy Will Be Done</strong>Gold under white linen, with the holy glint.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/lambs-mask.png" data-model="lambs-mask" width="800" height="500" loading="lazy" alt="A ram’s head, half dark wool and half bare skull, with curled horns">
+            <figcaption><strong>Lamb’s Mask</strong>The ram’s head, half wool and half bone.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/washed-lambs-mask.png" data-model="washed-lambs-mask" width="800" height="500" loading="lazy" alt="A white lamb’s head">
+            <figcaption><strong>Washed Lamb’s Mask</strong>The same mask, made clean.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/scale-shield.png" data-model="scale-shield" width="800" height="500" loading="lazy" alt="A tall shield covered in green and bronze scales">
+            <figcaption><strong>Leviathan’s Scale Shield</strong>Scales of the Beast from the Sea.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/dragons-gift.png" data-model="dragons-gift" width="800" height="500" loading="lazy" alt="Red scale armour with pale horns and burning seams">
+            <figcaption><strong>The dragon’s gift</strong>Armour of his own scales, for the Marked.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/dragons-fang.png" data-model="dragons-fang" width="800" height="500" loading="lazy" alt="A curved, dark red blade with burning seams">
+            <figcaption><strong>The Dragon’s Fang</strong>The blade that comes with it.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/images/items3d/great-red-dragon.png" data-model="great-red-dragon" width="800" height="500" loading="lazy" alt="The seven-headed Great Red Dragon">
+            <figcaption><strong>Mini Dragon Display</strong>The Great Red Dragon, as small as a block or as large as life.</figcaption>
+          </figure>
+        </div>
+
         <h2 id="earth">The Beast from the Earth</h2>
         <table class="req-table data items">
           <tbody>
@@ -119,9 +157,9 @@
         <p>These are left where he falls, after the last battle.</p>
         <table class="req-table data items">
           <tbody>
-            <tr><th><span class="item-icon"></span><span>Sword of Saint Michael</span></th><td>Left standing in the ground. Use it on the ground to open <a href="/gear/#sword">the rift</a>.</td></tr>
+            <tr><th><picture><source media="(prefers-reduced-motion: reduce)" srcset="/images/items/sword_of_saint_michael.png"><img class="item-icon big" src="/images/items/sword_of_saint_michael.webp" width="40" height="40" loading="lazy" alt=""></picture><span>Sword of Saint Michael</span></th><td>Left standing in the ground. Use it on the ground to open <a href="/gear/#sword">the rift</a>.</td></tr>
             <tr><th><img class="item-icon" src="/images/items/dragons_diadem.png" width="32" height="32" loading="lazy" alt=""><span>The Dragon’s Diadem</span></th><td>The only crown he leaves. It has no use yet, so keep it.</td></tr>
-            <tr><th><span class="item-icon"></span><span>Mini Dragon Display</span></th><td>A model of the dragon. Use an empty hand to change its size, or sneak and use to turn it.</td></tr>
+            <tr><th><img class="item-icon model" src="/images/items/mini_dragon.png" width="40" height="40" loading="lazy" alt=""><span>Mini Dragon Display</span></th><td>A model of the dragon. Use an empty hand to change its size, or sneak and use to turn it.</td></tr>
             <tr><th><img class="item-icon" src="/images/items/hollow_dragon_helm.png" width="32" height="32" loading="lazy" alt=""><span>Hollow dragon armour and fang</span></th><td><a href="/babylon/#gift">The dragon’s gift</a>, now empty. Nobody can wear it, but an armour stand can.</td></tr>
           </tbody>
         </table>
@@ -143,10 +181,10 @@
         <table class="req-table data items">
           <tbody>
             <tr><th><img class="item-icon" src="/images/items/purification_cross.png" width="32" height="32" loading="lazy" alt=""><span>Wooden Cross</span></th><td>Crafted from 4 sticks around 1 white wool. Bless it to make a Purification Cross.</td></tr>
-            <tr><th><img class="item-icon" src="/images/items/purification_cross.png" width="32" height="32" loading="lazy" alt=""><span>Purification Cross</span></th><td>Blesses a lectern and purifies blood. Held in the hand, it makes the Possessed recoil.</td></tr>
+            <tr><th><span class="item-icon glint plain" style="--shape:url(/images/items/purification_cross.png)"><img src="/images/items/purification_cross.png" width="32" height="32" loading="lazy" alt=""></span><span>Purification Cross</span></th><td>Blesses a lectern and purifies blood. Held in the hand, it makes the Possessed recoil.</td></tr>
             <tr><th><img class="item-icon" src="/images/items/offering_bread.png" width="32" height="32" loading="lazy" alt=""><span>Bread of Offering</span></th><td>Restores 6 hunger and gives Regeneration for 10 seconds. Master clerics sell it.</td></tr>
             <tr><th><img class="item-icon" src="/images/items/sling_of_david.png" width="32" height="32" loading="lazy" alt=""><span>Sling of David</span></th><td>Crafted. See <a href="/gear/#weapons">the holy weapons</a>.</td></tr>
-            <tr><th><img class="item-icon" src="/images/items/rod_of_aaron.png" width="32" height="32" loading="lazy" alt=""><span>Rod of Aaron</span></th><td>A blaze rod, blessed by a cleric. See <a href="/gear/#weapons">the holy weapons</a>.</td></tr>
+            <tr><th><span class="item-icon glint" style="--shape:url(/images/items/rod_of_aaron.png)"><img src="/images/items/rod_of_aaron.png" width="32" height="32" loading="lazy" alt=""></span><span>Rod of Aaron</span></th><td>A blaze rod, blessed by a cleric. See <a href="/gear/#weapons">the holy weapons</a>.</td></tr>
             <tr><th><img class="item-icon" src="/images/items/seal_of_the_pit.png" width="32" height="32" loading="lazy" alt=""><span>Seal of the Pit</span></th><td>Turns spawners on and off. It is only in Creative for now. See <a href="/world/#seal-of-the-pit">Farms</a>.</td></tr>
           </tbody>
         </table>

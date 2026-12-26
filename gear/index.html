@@ -8,9 +8,10 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css?v=2">
+  <link rel="stylesheet" href="/site.css?v=3">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js" defer></script>
+  <script src="/viewer.js?v=2" defer></script>
 </head>
 <body>
 
@@ -82,7 +83,7 @@
         <table class="req-table data items">
           <tbody>
             <tr><th><img class="item-icon" src="/images/items/sling_of_david.png" width="32" height="32" loading="lazy" alt=""><span>Sling of David</span></th><td>Craft it from 2 string and 1 leather. It throws cobblestone or flint, and does double damage to anything over two and a half blocks tall.</td></tr>
-            <tr><th><img class="item-icon" src="/images/items/rod_of_aaron.png" width="32" height="32" loading="lazy" alt=""><span>Rod of Aaron</span></th><td>Have a cleric bless a blaze rod. Raise it to swallow magic within 16 blocks, such as evoker fangs and vexes. It rests for 10 seconds.</td></tr>
+            <tr><th><span class="item-icon glint" style="--shape:url(/images/items/rod_of_aaron.png)"><img src="/images/items/rod_of_aaron.png" width="32" height="32" loading="lazy" alt=""></span><span>Rod of Aaron</span></th><td>Have a cleric bless a blaze rod. Raise it to swallow magic within 16 blocks, such as evoker fangs and vexes. It rests for 10 seconds.</td></tr>
             <tr><th><span class="item-icon"></span><span>Trumpet of Gideon</span></th><td>Have a cleric bless a goat horn. Within 24 blocks, lesser spirits and illagers turn on each other. It rests for 30 seconds.</td></tr>
             <tr><th><span class="item-icon"></span><span>Spear of Phinehas</span></th><td>Have a cleric bless a trident, with a netherite ingot. It strikes fliers down and pins them for 3 seconds.</td></tr>
           </tbody>
@@ -110,19 +111,30 @@
         <p>After the Seventh Vial, wear all four pieces of the Armour of God and kneel by a Blessed Lectern for 3 seconds. You must not bear the Mark. If you accept, the armour is changed for the last battle.</p>
         <table class="req-table data items">
           <tbody>
-            <tr><th><img class="item-icon" src="/images/items/crown_of_hope.png" width="32" height="32" loading="lazy" alt=""><span>Crown of Hope</span></th><td>Worn on the head.</td></tr>
-            <tr><th><img class="item-icon" src="/images/items/breastplate_of_faith_and_charity.png" width="32" height="32" loading="lazy" alt=""><span>Breastplate of Faith and Charity</span></th><td>Worn on the chest.</td></tr>
-            <tr><th><img class="item-icon" src="/images/items/linen_of_truth.png" width="32" height="32" loading="lazy" alt=""><span>Linen of Truth</span></th><td>Worn on the legs.</td></tr>
-            <tr><th><img class="item-icon" src="/images/items/sandals_of_the_eagle.png" width="32" height="32" loading="lazy" alt=""><span>Sandals of the Eagle</span></th><td>Worn on the feet. Press <strong>V</strong> to dash.</td></tr>
+            <tr><th><span class="item-icon glint" style="--shape:url(/images/items/crown_of_hope.png)"><img src="/images/items/crown_of_hope.png" width="32" height="32" loading="lazy" alt=""></span><span>Crown of Hope</span></th><td>Worn on the head.</td></tr>
+            <tr><th><span class="item-icon glint" style="--shape:url(/images/items/breastplate_of_faith_and_charity.png)"><img src="/images/items/breastplate_of_faith_and_charity.png" width="32" height="32" loading="lazy" alt=""></span><span>Breastplate of Faith and Charity</span></th><td>Worn on the chest.</td></tr>
+            <tr><th><span class="item-icon glint" style="--shape:url(/images/items/linen_of_truth.png)"><img src="/images/items/linen_of_truth.png" width="32" height="32" loading="lazy" alt=""></span><span>Linen of Truth</span></th><td>Worn on the legs.</td></tr>
+            <tr><th><span class="item-icon glint" style="--shape:url(/images/items/sandals_of_the_eagle.png)"><img src="/images/items/sandals_of_the_eagle.png" width="32" height="32" loading="lazy" alt=""></span><span>Sandals of the Eagle</span></th><td>Worn on the feet. Press <strong>V</strong> to dash.</td></tr>
           </tbody>
         </table>
+
+        <div class="gallery" data-viewer>
+          <figure class="shot">
+            <img src="/images/items3d/thy-will-be-done.png" data-model="thy-will-be-done" width="800" height="500" loading="lazy" alt="White linen and gold armour with a golden crown">
+            <figcaption><strong>Thy Will Be Done</strong>Gold under white linen, with the holy glint.</figcaption>
+          </figure>
+        </div>
 
         <h2 id="sword">The Sword of Saint Michael</h2>
         <p>
           The sword is left in the ground after the last battle. Use it on the ground and a
           pit opens. Tendrils rise around each enemy, up to eight, crush it and drag it down.
         </p>
-        <div class="gallery">
+        <div class="gallery" data-viewer>
+          <figure class="shot">
+            <img src="/images/items3d/sword-of-saint-michael.png" data-model="sword-of-saint-michael" width="800" height="500" loading="lazy" alt="A broad sword with a golden cross for a hilt and a pale, burning blade">
+            <figcaption><strong>Sword of Saint Michael</strong>The hilt is a cross. The blade is a tear in heaven.</figcaption>
+          </figure>
           <figure class="shot">
             <a href="/images/game/sword-rift.jpg" target="_blank" rel="noopener"><img src="/images/game/sword-rift.jpg" width="1280" height="800" loading="lazy" alt="A wide dark pit in a green field, with tendrils rising around a husk"></a>
             <figcaption><strong>The rift</strong>The pit opens under your enemies, then closes.</figcaption>
