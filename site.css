@@ -742,3 +742,11 @@ footer .legal a + a { margin-left: 0.15rem; }
 }
 
 .gallery[data-viewer] > .shot:only-child { max-width: 520px; }
+
+/* The dragon shown for what he is */
+.shot.revealed { animation: revealed 1.6s ease-out; }
+@keyframes revealed {
+  from { border-color: #ff5a2a; box-shadow: 0 0 60px rgba(255, 70, 20, 0.75); }
+  to { box-shadow: 0 0 0 rgba(255, 70, 20, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .shot.revealed { animation: none; } }

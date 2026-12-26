@@ -8,10 +8,11 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css?v=3">
+  <link rel="stylesheet" href="/site.css?v=4">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js" defer></script>
   <script src="/viewer.js?v=2" defer></script>
+  <script src="/true-form.js" defer></script>
 </head>
 <body>
 
@@ -109,9 +110,9 @@
           see its model turn in 3D. Click the model to go back.
         </p>
         <div class="gallery">
-          <figure class="shot">
-            <img id="great-red-dragon-img" src="images/great-red-dragon.png" data-model="great-red-dragon" width="400" height="250" loading="lazy" alt="The Great Red Dragon: a red dragon of many heads with pale horns and spread wings">
-            <figcaption id="great-red-dragon-cap"><strong>The Great Red Dragon</strong>The seven-headed boss, from its in-game model.</figcaption>
+          <figure class="shot" id="the-dragon">
+            <img src="images/great-red-dragon.png" data-model="great-red-dragon" width="400" height="250" loading="lazy" alt="The Great Red Dragon: a red dragon of many heads with pale horns and spread wings">
+            <figcaption><strong>The Great Red Dragon</strong><span class="about">The seven-headed boss, from its in-game model.</span></figcaption>
           </figure>
           <figure class="shot">
             <img src="images/beast-from-the-earth.png" data-model="beast-from-the-earth" width="480" height="300" loading="lazy" alt="The Beast from the Earth: a pale, lamb-headed figure in a black robe, with two gold stripes down the front">
@@ -362,34 +363,6 @@
       <p class="legal"><a href="/#credits">Credits</a> · <a href="/#donate">Donate</a></p>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var img = document.getElementById('great-red-dragon-img');
-      var cap = document.getElementById('great-red-dragon-cap');
-      if (!img || !cap) return;
-      var normal = { src: 'images/great-red-dragon.png', alt: 'The Great Red Dragon: a red dragon of many heads with pale horns and spread wings', model: 'great-red-dragon', cap: 'The seven-headed boss, from its in-game model.' };
-      var truth = {
-        src: 'images/great-red-dragon-true-form.png',
-        alt: 'The Great Red Dragon in his true form: a dark red dragon with a burning crown of rays',
-        model: 'great-red-dragon-true-form',
-        cap: 'His true form: the dragon, the old serpent, which is the devil and Satan, from his in-game model.'
-      };
-      var preload = new Image();
-      preload.src = truth.src;
-      var shown = false;
-      cap.style.cursor = 'pointer';
-      cap.addEventListener('click', function () {
-        shown = !shown;
-        var s = shown ? truth : normal;
-        img.src = s.src;
-        img.alt = s.alt;
-        img.setAttribute('data-model', s.model);
-        cap.innerHTML = '<strong>The Great Red Dragon</strong>' + s.cap;
-        if (window.CreatureViewer) window.CreatureViewer.refresh(img);
-      });
-    })();
-  </script>
 
 </body>
 </html>
