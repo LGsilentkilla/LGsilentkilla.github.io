@@ -656,3 +656,8 @@ footer .legal {
 }
 
 footer .legal a + a { margin-left: 0.15rem; }
+
+/* In-game pictures */
+.gallery-title { margin: 2.4rem 0 1rem; }
+.article .gallery { margin: 1.2rem 0 1.6rem; }
+#update .note { margin-top: 1.4rem; }

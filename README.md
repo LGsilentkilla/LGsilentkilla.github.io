@@ -1,2 +1,2 @@
 # LGsilentkilla.github.io
-Website for Maranatha: End of Days, a Revelation-themed Minecraft mod (NeoForge 1.21.1).
+Website for Maranatha: The End of Days, a Revelation-themed Minecraft mod (NeoForge 1.21.1).
