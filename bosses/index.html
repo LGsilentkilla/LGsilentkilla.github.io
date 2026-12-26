@@ -8,11 +8,10 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css?v=5">
+  <link rel="stylesheet" href="/site.css?v=6">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js?v=2" defer></script>
   <script src="/viewer.js?v=3" defer></script>
-  <script src="/true-form.js" defer></script>
 </head>
 <body>
 
@@ -54,108 +53,65 @@
 
     <article class="article">
       <div class="wrap">
-        <h2>Major encounters</h2>
+        <h2 id="bosses">Bosses</h2>
+        <p>Each has a page with how to find him, how he fights, and what he drops.</p>
         <div class="grid">
-          <div class="card">
+          <a class="card page-card boss-card" href="/bosses/great-red-dragon/">
+            <img src="/images/great-red-dragon.png" width="800" height="500" loading="lazy" alt="">
             <span class="tag">Main adversary</span>
             <h3>The Great Red Dragon</h3>
-            <p>A seven-headed adversary with multiple phases, waves, and a climactic final encounter. The Great Red Dragon is the central threat of the apocalypse.</p>
-          </div>
-          <div class="card">
+            <p>Seven heads, ten horns and seven crowns. The last battle is with him.</p>
+            <span class="more">Read page →</span>
+          </a>
+          <a class="card page-card boss-card" href="/bosses/man-of-sin/">
+            <img src="/images/bosses/man-of-sin.png" width="800" height="500" loading="lazy" alt="">
+            <span class="tag">Optional boss</span>
+            <h3>The Man of Sin</h3>
+            <p>A man who makes himself a god. He takes a village temple for his own.</p>
+            <span class="more">Read page →</span>
+          </a>
+          <a class="card page-card boss-card" href="/bosses/beast-from-the-sea/">
+            <img src="/images/bosses/beast-from-the-sea.png" width="800" height="500" loading="lazy" alt="">
             <span class="tag">Optional boss</span>
             <h3>The Beast from the Sea</h3>
             <p>Leviathan, the Man of Sin’s true form. You meet him in an ocean monument.</p>
-          </div>
-          <div class="card">
+            <span class="more">Read page →</span>
+          </a>
+          <a class="card page-card boss-card" href="/bosses/beast-from-the-earth/">
+            <img src="/images/beast-from-the-earth.png" width="800" height="500" loading="lazy" alt="">
             <span class="tag">Optional boss</span>
             <h3>The Beast from the Earth</h3>
-            <p>The False Prophet, who calls down fire. You wake him in his church in the Nether.</p>
-          </div>
-          <div class="card">
-            <span class="tag">Supernatural</span>
+            <p>The False Prophet, behind a lamb’s face. He calls fire down from the sky.</p>
+            <span class="more">Read page →</span>
+          </a>
+          <a class="card page-card boss-card" href="/bosses/abaddon/">
+            <img src="/images/abaddon.png" width="800" height="500" loading="lazy" alt="">
+            <span class="tag">Optional boss</span>
             <h3>Abaddon</h3>
-            <p>The angel of the bottomless pit, emerging from the locusts.</p>
-          </div>
-          <div class="card">
+            <p>The angel of the bottomless pit, and king of the locusts. He is blind, and he listens.</p>
+            <span class="more">Read page →</span>
+          </a>
+          <a class="card page-card boss-card" href="/bosses/scarlet-beast/">
+            <img src="/images/game/scarlet-beast.jpg" width="800" height="500" loading="lazy" alt="">
             <span class="tag">New in 0.2.0</span>
-            <h3>The Scarlet Beast</h3>
-            <p>If you overcame the Beast from the Sea, he rises again at Armageddon and fights together with the dragon.</p>
-          </div>
-          <div class="card">
-            <span class="tag">New in 0.2.0</span>
-            <h3>The Harlot of Babylon</h3>
-            <p>She rides on the Scarlet Beast behind a golden barrier, with a cup of curses, until he turns on her.</p>
-          </div>
+            <h3>The Scarlet Beast and the Harlot</h3>
+            <p>The Beast from the Sea returns, scarlet, with the Harlot of Babylon on his back.</p>
+            <span class="more">Read page →</span>
+          </a>
         </div>
-
         <p>
-          Read <a href="/babylon/">The Fall of Babylon</a> for how the last battle works.
+          All but the dragon are optional, and each comes once in a world. Any you leave
+          undefeated give their strength to the dragon at Armageddon. Read
+          <a href="/babylon/">The Fall of Babylon</a> for the last battle.
         </p>
 
-        <h2 id="in-3d">In 3D</h2>
-        <p>Click a picture to turn the model. Click it again to go back.</p>
+        <h2 id="creatures">Creatures of the end times</h2>
         <div class="gallery" data-viewer>
-          <figure class="shot" id="the-dragon">
-            <img src="/images/great-red-dragon.png" data-model="great-red-dragon" width="800" height="500" loading="lazy" alt="The Great Red Dragon, with many heads and raised wings">
-            <figcaption><strong>The Great Red Dragon</strong><span class="about">Seven heads, and ten horns.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="/images/bosses/beast-from-the-sea.png" data-model="man-of-sin-beast-from-the-sea" width="800" height="500" loading="lazy" alt="A long, dark, scaled sea beast with seven heads">
-            <figcaption><strong>The Beast from the Sea</strong><span class="about">Leviathan, about 29 blocks long.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="/images/beast-from-the-earth.png" data-model="beast-from-the-earth" width="800" height="500" loading="lazy" alt="A pale, lamb-headed figure in a black robe">
-            <figcaption><strong>The Beast from the Earth</strong><span class="about">The False Prophet, behind a lamb’s face.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="/images/abaddon.png" data-model="abaddon" width="800" height="500" loading="lazy" alt="A tall, dark, locust-like figure with cyan antennae">
-            <figcaption><strong>Abaddon</strong><span class="about">The Locust King, from the bottomless pit.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="/images/bosses/man-of-sin.png" data-model="man-of-sin-normal" width="800" height="500" loading="lazy" alt="A crowned man in black and gold">
-            <figcaption><strong>The Man of Sin</strong><span class="about">A man who makes himself a god.</span></figcaption>
-          </figure>
           <figure class="shot">
             <img src="/images/locust-of-the-abyss.png" data-model="locust-of-the-abyss" width="800" height="500" loading="lazy" alt="A brown locust with a grey breastplate and a small gold crown">
-            <figcaption><strong>Locust of the Abyss</strong><span class="about">They torment, but never kill.</span></figcaption>
+            <figcaption><strong>Locust of the Abyss</strong>Click to turn the model. Click it again to go back.</figcaption>
           </figure>
         </div>
-
-        <h2 id="find">How to find each one</h2>
-        <p>The beasts and Abaddon are optional. Each comes once in a world. Any you leave undefeated give their strength to the dragon at Armageddon.</p>
-        <h3>The Man of Sin</h3>
-        <ul>
-          <li>From the Seventh Trumpet on, he takes a village temple. He is there when you come near.</li>
-          <li>He has 160 health. When he falls the first time, he gets up again.</li>
-          <li>Beaten a second time, he flees to an ocean monument.</li>
-        </ul>
-        <h3>The Beast from the Sea</h3>
-        <ul>
-          <li>Follow the Man of Sin to the monument, where the sea has turned bitter. There he changes.</li>
-          <li>320 health. Bring a way to breathe under water.</li>
-          <li>Afterwards, build a conduit in the bitter sea to heal it.</li>
-        </ul>
-        <h3>The Beast from the Earth</h3>
-        <ul>
-          <li>Find his church on the roof of the Nether. A stair tower climbs to it from a Nether fortress.</li>
-          <li>From the Seventh Trumpet on, throw a Splash Potion of Tainted Blood at the cross of soul sand inside.</li>
-          <li>The Ram Head on the altar wakes, leaps onto the cross, and he rises. Do not break it before then, or he cannot be called there.</li>
-          <li>He stays at his organ until the Sixth Vial, and nothing can hurt him there. Then he goes to a high place, and you are told where.</li>
-          <li>600 health. Read 1 Kings 18 before you fight him.</li>
-        </ul>
-        <h3>Abaddon</h3>
-        <ul>
-          <li>From the Fifth Trumpet on, a Warden that comes up within 64 blocks of an open pit becomes him. So does any Warden brought to half health.</li>
-          <li>640 health. He is blind, and hunts by sound. Sneak.</li>
-          <li>Light hurts him. Fight him among torches, lanterns or glowstone.</li>
-        </ul>
-        <h3>The Great Red Dragon</h3>
-        <ul>
-          <li>He is cast down when the apocalypse begins, then roams the earth.</li>
-          <li>You fight him after the Seventh Vial, at Armageddon.</li>
-        </ul>
-
-        <h2 id="creatures">Creatures of the end</h2>
         <table class="req-table data">
           <thead>
             <tr><th>Creature</th><th>When</th><th>What to know</th></tr>
@@ -198,7 +154,7 @@
           <a class="card page-card" href="/apocalypse/">
             <span class="tag">Mechanic</span>
             <h3>The Apocalypse</h3>
-            <p>How the end begins and the three series of judgments.</p>
+            <p>How the end times begin and the three series of judgments.</p>
             <span class="more">Read page →</span>
           </a>
         </div>

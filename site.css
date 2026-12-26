@@ -758,3 +758,22 @@ footer .legal a + a { margin-left: 0.15rem; }
 .spoiler summary { padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); cursor: pointer; }
 .spoiler summary strong { color: var(--red-bright); }
 .spoiler[open] summary { margin-bottom: 1rem; }
+
+/* Boss pages */
+.boss-card { overflow: hidden; }
+.boss-card img { display: block; width: calc(100% + 2.8rem); max-width: none; height: auto; margin: -1.4rem -1.4rem 1.1rem; aspect-ratio: 16 / 10; object-fit: contain; background: #0d0b0f; }
+.boss-card img[src$=".jpg"] { object-fit: cover; }
+.page-head .verse { max-width: 66ch; margin-bottom: 1rem; }
+
+/* Wormwood, on the Alchemy page */
+.wormwood-star { position: absolute; z-index: 2; top: 0.2rem; right: max(0.5rem, calc(50% - 590px)); width: 168px; height: 168px; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.wormwood-star canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.wormwood-star:hover canvas { filter: brightness(1.2); }
+.wormwood-star:focus-visible { outline: 2px solid var(--gold); }
+.wormwood-star.fallen { visibility: hidden; }
+.wormwood-sky { position: fixed; z-index: 5; inset: 0; width: 100vw; height: 100vh; pointer-events: none; image-rendering: pixelated; }
+.wormwood-note { position: fixed; z-index: 6; left: 50%; bottom: 1.2rem; display: none; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem 1rem; width: max-content; max-width: min(92vw, 640px); padding: 0.8rem 1.1rem; transform: translateX(-50%); background: rgba(19, 17, 20, 0.95); border: 1px solid #5f7430; border-radius: 12px; color: #dfe8c4; font-family: Georgia, "Times New Roman", serif; font-style: italic; text-align: center; }
+.wormwood-note.on { display: flex; }
+.wormwood-note button { padding: 0.5rem 1rem; background: #6b4a2a; border: 1px solid #94693c; border-radius: 8px; color: #fff; font: 600 0.9rem system-ui, sans-serif; cursor: pointer; }
+.wormwood-note button:hover { background: #7d5833; }
+@media (max-width: 780px) { .wormwood-star { top: 0.4rem; right: 0.3rem; width: 112px; height: 112px; } }
