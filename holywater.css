@@ -1,0 +1,17 @@
+/* The Holy Water scene on the Alchemy page: a Possessed villager, a zombie, and one Splash Potion. */
+.hw-demo { margin: 1.6rem 0 0.4rem; background: #0f0c15; border: 1px solid #2d2638; border-radius: 12px; overflow: hidden; }
+.hw-stage { position: relative; background: #0f0c15; line-height: 0; }
+.hw-scene { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.hw-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border-top: 1px solid #2d2638; background: #15111c; line-height: 1.4; }
+.hw-say { margin: 0; min-height: 2.8em; color: #d9d0dd; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.hw-throw { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 46px; padding: 0.6rem 1.05rem; background: #1d3f66; border: 1px solid #3f79b8; border-radius: 10px; color: #eef6ff; font: 600 0.95rem/1 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hw-throw:hover { background: #264f7d; }
+.hw-throw:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hw-throw:disabled { opacity: 0.55; cursor: default; }
+.hw-throw canvas { display: block; width: 28px; height: 28px; image-rendering: pixelated; }
+.hw-flood { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+@media (max-width: 640px) {
+  .hw-bar { flex-direction: column; align-items: stretch; gap: 0.7rem; }
+  .hw-say { min-height: 0; }
+  .hw-throw { width: 100%; }
+}
