@@ -29,17 +29,28 @@
     if (v) v.open(img);
   }
 
-  fig.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; });
-  fig.addEventListener('pointerup', function (e) {
-    var still = from && Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) < 8;
-    from = null;
-    if (!still || e.button > 0) return;         /* turning the model is not a press */
-    if (e.target !== img && e.target.tagName !== 'CANVAS') return;
+  /* Six quick presses, with a mouse, a finger or the keyboard. */
+  function tally() {
     var now = Date.now();
     count = now - last < 2500 ? count + 1 : 1;
     last = now;
     if (count < 6) return;
     count = 0;
     window.setTimeout(change, 60);              /* once this press has opened or closed the model */
+  }
+
+  fig.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; });
+  fig.addEventListener('pointerup', function (e) {
+    var still = from && Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) < 8;
+    from = null;
+    if (!still || e.button > 0) return;         /* turning the model is not a press */
+    if (e.target !== img && e.target.tagName !== 'CANVAS') return;
+    tally();
+  });
+  fig.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    if (e.repeat) return;
+    if (e.target !== img && e.target.tagName !== 'CANVAS') return;
+    tally();
   });
 })();

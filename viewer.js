@@ -302,6 +302,7 @@
   var dragging = false, dragId = null, lastX = 0, lastY = 0, moved = 0, downT = 0;
   var tokenSeq = 0;
   var cache = {};
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function injectStyle() {
     var st = document.createElement('style');
@@ -309,7 +310,9 @@
       '.shot img[data-model]{cursor:pointer}' +
       '.cv3d{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0d0b0f;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
       '.cv3d.cv3d-cell{aspect-ratio:auto}' +
-      '.cv3d.cv3d-drag{cursor:grabbing}';
+      '.cv3d.cv3d-drag{cursor:grabbing}' +
+      '.shot img[data-model]:focus-visible{outline:2px solid #d9b46a;outline-offset:3px;border-radius:6px}' +
+      '.cv3d:focus-visible{outline:2px solid #d9b46a;outline-offset:-2px}';
     document.head.appendChild(st);
   }
 
@@ -318,6 +321,7 @@
     canvas = document.createElement('canvas');
     canvas.className = 'cv3d';
     canvas.setAttribute('role', 'img');
+    canvas.setAttribute('tabindex', '0');
     gl = canvas.getContext('webgl', { antialias: true, alpha: false, depth: true }) || canvas.getContext('experimental-webgl');
     if (!gl) { gl = null; canvas = null; return false; }
     var vs =
@@ -484,7 +488,7 @@
     var now = t || 0;
     var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0;
     lastT = now;
-    if (model && !dragging && (now - lastInteract) > 1500) ang.yaw += dt * 0.45;
+    if (model && !dragging && !reduce && (now - lastInteract) > 1500) ang.yaw += dt * 0.45;
     var w = canvas.clientWidth, h = canvas.clientHeight;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var bw = Math.max(1, Math.round(w * dpr)), bh = Math.max(1, Math.round(h * dpr));
@@ -501,7 +505,9 @@
     if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
     if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
     if (canvas) { canvas.className = 'cv3d'; canvas.style.height = ''; }
+    var wasFocused = !document.activeElement || document.activeElement === document.body || document.activeElement === canvas;
     img.style.display = '';
+    if (wasFocused) { try { img.focus({ preventScroll: true }); } catch (err) { img.focus(); } }
   }
 
   function openViewer(img) {
@@ -513,9 +519,10 @@
     var rect = img.getBoundingClientRect();
     canvas.className = 'cv3d' + (cell ? ' cv3d-cell' : '');
     canvas.style.height = cell && rect.height > 0 ? rect.height + 'px' : '';
-    canvas.setAttribute('aria-label', (img.alt || 'Creature model') + ' Drag to turn it. Click to go back to the picture.');
+    canvas.setAttribute('aria-label', (img.alt || 'Creature model') + ' Drag or use the arrow keys to turn it. Click it or press Enter to go back to the picture.');
     img.style.display = 'none';
     img.parentNode.insertBefore(canvas, img);
+    try { canvas.focus({ preventScroll: true }); } catch (err) { canvas.focus(); }
     var def = MODELS[key];
     ang.yaw = def.yaw * Math.PI / 180;
     ang.pitch = def.pitch * Math.PI / 180;
@@ -569,6 +576,12 @@
 
   function init() {
     injectStyle();
+    var imgs = document.querySelectorAll('img[data-model]');
+    for (var i = 0; i < imgs.length; i++) {
+      if (!imgs[i].closest || !imgs[i].closest('#gallery, [data-viewer]')) continue;
+      imgs[i].setAttribute('tabindex', '0');
+      imgs[i].setAttribute('role', 'button');
+    }
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || t.tagName !== 'IMG' || !t.getAttribute('data-model')) return;
@@ -576,7 +589,25 @@
       openViewer(t);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeViewer();
+      if (e.key === 'Escape') { closeViewer(); return; }
+      var t = e.target;
+      if (!t) return;
+      var press = e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar';
+      if (t.tagName === 'IMG' && t.getAttribute('data-model')) {
+        if (!t.closest || !t.closest('#gallery, [data-viewer]')) return;
+        if (press) { e.preventDefault(); if (!e.repeat) openViewer(t); }
+        return;
+      }
+      if (canvas && t === canvas && active) {
+        if (press) { e.preventDefault(); if (!e.repeat) closeViewer(); return; }
+        var turn = true;
+        if (e.key === 'ArrowLeft') ang.yaw -= 0.18;
+        else if (e.key === 'ArrowRight') ang.yaw += 0.18;
+        else if (e.key === 'ArrowUp') ang.pitch = Math.max(-1.25, ang.pitch + 0.1);
+        else if (e.key === 'ArrowDown') ang.pitch = Math.min(1.25, ang.pitch - 0.1);
+        else turn = false;
+        if (turn) { e.preventDefault(); lastInteract = performance.now(); }
+      }
     });
   }
 

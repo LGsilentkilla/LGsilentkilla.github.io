@@ -22,13 +22,15 @@
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/site.css?v=6">
+  <link rel="stylesheet" href="/site.css?v=7">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js?v=2" defer></script>
-  <script src="/viewer.js?v=3" defer></script>
-  <script src="/true-form.js" defer></script>
+  <script src="/viewer.js?v=4" defer></script>
+  <script src="/true-form.js?v=2" defer></script>
 </head>
 <body>
+
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
@@ -48,11 +50,13 @@
         <a href="/gallery/">Gallery</a>
         <a href="/install/">Install</a>
         <a href="/modpacks/">Modpacks</a>
+        <a class="nav-dl" href="https://www.curseforge.com/minecraft/mc-mods/maranatha-end-of-days" target="_blank" rel="noopener">Download on CurseForge</a>
       </nav>
+      <a class="dl-top" href="https://www.curseforge.com/minecraft/mc-mods/maranatha-end-of-days" target="_blank" rel="noopener">Download</a>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <div class="hero">
       <canvas id="embers" aria-hidden="true"></canvas>
       <div class="wrap">
@@ -122,8 +126,9 @@
       <div class="wrap">
         <h2>Gallery</h2>
         <p class="section-intro">
-          Creatures and bosses, as their models appear in the game. Click a picture to
-          see its model turn in 3D. Click the model to go back.
+          Creatures and bosses, as their models appear in the game. Click a picture, or
+          press Enter, to see its model turn in 3D. Drag, or use the arrow keys, to turn
+          it. Click the model, or press Escape, to go back.
         </p>
         <div class="gallery">
           <figure class="shot" id="the-dragon">
@@ -194,51 +199,51 @@
         </p>
         <div class="grid">
           <a class="card page-card" href="/babylon/">
-            <span class="tag">New in 0.2.0</span>
+            <span class="tag">New in 0.2.0</span><span class="tag try">Try it</span>
             <h3>The Fall of Babylon</h3>
-            <p>The Scarlet Beast, the Harlot, the great city, and the dragon&rsquo;s gift.</p>
+            <p>The Scarlet Beast, the Harlot, the great city, and the dragon&rsquo;s gift. Turn his armour and fang in 3D.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/apocalypse/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>The Apocalypse</h3>
-            <p>How the end times begin, the three series of judgments, and the world without light.</p>
+            <p>How the end times begin, the three series of judgments, and the world without light. Try the stage tracker.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/faith/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>Faith: The Seal and the Mark</h3>
-            <p>The Seal of God, the Mark of the Beast, sanctuaries, and the three traditions.</p>
+            <p>The Seal of God, the Mark of the Beast, sanctuaries, and the three traditions. Try the sanctuary builder.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/bosses/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>Creatures and Bosses</h3>
-            <p>The Great Red Dragon, the Beast from the Sea, the Beast from the Earth, and Abaddon.</p>
+            <p>The Great Red Dragon, the Beast from the Sea, the Beast from the Earth, and Abaddon. Turn the models in 3D.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/alchemy/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>Holy Water, Blood and Wormwood</h3>
-            <p>Purify blood, make Holy Stone and Brimstone, and grow Wormwood Crystals.</p>
+            <p>Purify blood, make Holy Stone and Brimstone, and grow Wormwood Crystals. Try the Holy Water and Wormwood demos.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/items/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>Drops and Items</h3>
-            <p>What every boss and creature drops, and what each item does.</p>
+            <p>What every boss and creature drops, and what each item does. Turn eight item models in 3D.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/gear/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>Armour, Weapons and Enchantments</h3>
-            <p>The Armour of God, the holy weapons, and eight enchantments.</p>
+            <p>The Armour of God, the holy weapons, and eight enchantments. Turn the armour and the sword in 3D.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/world/">
-            <span class="tag">Mechanic</span>
+            <span class="tag">Mechanic</span><span class="tag try">Try it</span>
             <h3>Farms and World Interactions</h3>
-            <p>Spawner control, dew, holy fishing, and crystal pools.</p>
+            <p>Spawner control, dew, holy fishing, and crystal pools. Try the Seal of the Pit scene.</p>
             <span class="more">Read page →</span>
           </a>
           <a class="card page-card" href="/install/">
@@ -286,7 +291,7 @@
             <a class="more" href="/faith/#mark">Read the full page →</a>
           </div>
         </div>
-        <p class="note"><a href="/marked/">Open the Marked or Sealed page: the same world in two views →</a></p>
+        <p class="note"><a href="/marked/">Try Marked or Sealed: see the same world in two views →</a></p>
       </div>
     </section>
 
@@ -392,6 +397,24 @@
     <div class="wrap">
       <p class="quote">“Surely, I come quickly. Amen. Come, Lord Jesus.” — Revelation 22:20</p>
       <p>Maranatha: The End of Days · Created by Luigi · All Rights Reserved</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/apocalypse/">Apocalypse</a>
+        <a href="/faith/">Faith</a>
+        <a href="/bosses/">Bosses</a>
+        <a href="/alchemy/">Alchemy</a>
+        <a href="/items/">Items</a>
+        <a href="/gear/">Gear</a>
+        <a href="/world/">World</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/install/">Install</a>
+        <a href="/modpacks/">Modpacks</a>
+        <a href="/marked/">Marked or Sealed</a>
+        <a href="/babylon/">The Fall of Babylon</a>
+        <a href="/firmament/">Firmament</a>
+        <a href="https://github.com/LGsilentkilla/maranatha-end-of-days/issues" target="_blank" rel="noopener">Report a bug</a>
+        <a href="https://www.curseforge.com/minecraft/mc-mods/maranatha-end-of-days" target="_blank" rel="noopener">CurseForge</a>
+      </nav>
       <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
       <p class="legal"><a href="/#credits">Credits</a> · <a href="/#donate">Donate</a></p>
     </div>
