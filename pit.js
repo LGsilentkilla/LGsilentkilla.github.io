@@ -14,13 +14,8 @@
   var W = 480, H = 270;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var IMG = {
-    zombie: new Image(), skeleton: new Image(), possessed: new Image(), eyes: new Image(), seal: new Image()
-  };
+  var IMG = { zombie: new Image(), seal: new Image() };
   IMG.zombie.src = '/images/mobs/zombie.png';
-  IMG.skeleton.src = '/images/mobs/skeleton.png';
-  IMG.possessed.src = '/images/mobs/the_possessed.png';
-  IMG.eyes.src = '/images/mobs/the_possessed_eyes.png';
   IMG.seal.src = '/images/items/seal_of_the_pit.png';
 
   var LABEL_OFF = 'Lever, off. Sixteen zombies are held in the spawner. Press to lift the seal.';
@@ -32,10 +27,8 @@
   var OUT_TRAVEL = 0.5, IN_TRAVEL = 0.4;
   var OUT_DUR = 0.62, IN_DUR = 0.48, SEAL_AT = 0.26;
 
-  // A spawner holds one kind of creature. Here it holds zombies.
-  var KIND = 'zombie';
-
-  // One floor spot and one look for each of the sixteen zombies.
+  // A spawner holds one kind of creature. This one holds sixteen zombies.
+  // One floor spot and one look for each of them.
   var CREW = [
     { x: 34, y: 134, yaw: 0.4 },
     { x: 88, y: 124, yaw: 0.25 },
@@ -342,24 +335,15 @@
 
   // Use the 3D mob renderer from holymobs.js on the floor of this scene.
   function drawMob(c, x, y, yaw, sc, moving) {
-    var m = window.HWM, tex = IMG[KIND], pose, model;
-    if (!m || !tex || !tex.complete || !tex.naturalWidth) return;
+    var m = window.HWM, pose;
+    if (!m || !IMG.zombie.complete || !IMG.zombie.naturalWidth) return;
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
     ctx.ellipse(x, y + 1, 18 * sc, 5 * sc, 0, 0, 6.283);
     ctx.fill();
-    if (KIND === 'zombie') {
-      model = m.ZOM;
-      pose = m.poseZombie(ambT, moving, false);
-    } else if (KIND === 'skeleton') {
-      model = m.SKEL;
-      pose = m.poseSkeleton(ambT);
-    } else {
-      model = m.POSS;
-      pose = m.posePossessed(ambT, moving);
-    }
+    pose = m.poseZombie(ambT, moving, false);
     ctx.imageSmoothingEnabled = false;
-    m.draw(ctx, 4, model, pose, tex, KIND === 'possessed' ? IMG.eyes : null, x / 4, y / 4, yaw, sc, 0);
+    m.draw(ctx, 4, m.ZOM, pose, IMG.zombie, null, x / 4, y / 4, yaw, sc, 0);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = false;
   }
@@ -756,7 +740,7 @@
 
   lever.addEventListener('click', toggle);
 
-  var keys = ['zombie', 'skeleton', 'possessed', 'eyes', 'seal'];
+  var keys = ['zombie', 'seal'];
   for (i = 0; i < keys.length; i++) IMG[keys[i]].onload = wake;
 
   if (!reduce && 'IntersectionObserver' in window) {
