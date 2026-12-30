@@ -23,8 +23,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/site.css?v=6">
+  <link rel="stylesheet" href="/stages.css?v=1">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js?v=2" defer></script>
+  <script src="/stages.js?v=1" defer></script>
 </head>
 <body>
 
@@ -122,50 +124,202 @@
         </p>
 
         <h2 id="stages">Every stage</h2>
-        <p>Each stage lasts some days of play. Some also wait until someone in the world has earned an advancement, shown here in italics. The whole journey takes about 100 days in the game, or more.</p>
+        <p>
+          Each stage lasts some days of play. Some also wait until someone in the world
+          has earned an advancement, shown here in italics. The whole journey takes about
+          100 days in the game, or more.
+        </p>
+        <p>
+          Select a stage to see its day count and advancement gate. Move the day multiplier
+          to see how the day counts change. Tick a stage when you finish it; the ticks are
+          saved in this browser.
+        </p>
+
+        <div class="trk" id="tracker" role="region" aria-label="Stage tracker">
+          <div class="trk-now">
+            <p class="trk-kicker"><span data-trk-series>The Seven Seals</span> · <span data-trk-pos>Stage 1 of 7</span></p>
+            <h3 class="trk-title" data-trk-title>First Seal — The white horse</h3>
+            <div class="trk-facts">
+              <div class="trk-fact">
+                <span class="trk-label">Day count</span>
+                <span class="trk-val"><b data-trk-num>4 days</b> <span class="trk-at" data-trk-at>at ×1.0</span><span data-trk-none hidden>None — moves on by itself</span></span>
+              </div>
+              <div class="trk-fact">
+                <span class="trk-label">Advancement gate</span>
+                <span class="trk-val trk-gate has-gate" data-trk-gate>Hero of the Village</span>
+              </div>
+            </div>
+            <p class="trk-sr" role="status" data-trk-say></p>
+          </div>
+          <div class="trk-ctl">
+            <div class="trk-mult">
+              <div class="trk-mult-top">
+                <label for="trk-mult">Day multiplier</label>
+                <output class="trk-out" id="trk-mult-out" for="trk-mult" data-trk-out>×1.0</output>
+              </div>
+              <input class="trk-range" id="trk-mult" type="range" min="0" max="29" step="1" value="16" aria-valuetext="×1.0">
+              <div class="trk-scale" aria-hidden="true"><span>×0.05</span><span>×20.0</span></div>
+              <p class="trk-hint">Higher values make each stage last longer. The range matches the <a href="/modpacks/">dayMultiplier</a> server setting.</p>
+            </div>
+            <div class="trk-prog">
+              <div class="trk-bar" aria-hidden="true"><span data-trk-bar></span></div>
+              <div class="trk-prog-row">
+                <p class="trk-meta"><strong role="status" data-trk-done>0 of 21 stages done</strong><span data-trk-left>91 days in all at ×1.0.</span></p>
+                <button class="trk-reset" type="button" data-trk-reset aria-disabled="true">Reset progress</button>
+              </div>
+              <p class="trk-note">Day totals use only the listed day counts.</p>
+            </div>
+          </div>
+        </div>
+
         <h3>The Seven Seals</h3>
-        <table class="req-table data stages">
+        <table class="req-table data stages" data-series="The Seven Seals" data-noun="Seal">
           <thead>
-            <tr><th>Stage</th><th>What happens</th><th>Before the next</th></tr>
+            <tr><th>Stage</th><th>What happens</th><th>Before the next</th><th>Done</th></tr>
           </thead>
           <tbody>
-            <tr><td>First</td><td>The white horse</td><td>4 days, <em>Hero of the Village</em></td></tr>
-            <tr><td>Second</td><td>The red horse</td><td>4 days, <em>Hidden in the Depths</em></td></tr>
-            <tr><td>Third</td><td>The black horse</td><td>4 days, <em>A Balanced Diet</em></td></tr>
-            <tr><td>Fourth</td><td>The pale horse</td><td>4 days, <em>Sneak 100</em></td></tr>
-            <tr><td>Fifth</td><td>The souls under the altar</td><td>4 days</td></tr>
-            <tr><td>Sixth</td><td>A great earthquake, and the heavens rolled up</td><td>5 days</td></tr>
-            <tr><td>Seventh</td><td>Silence</td><td>Moves on by itself</td></tr>
+            <tr data-stage="seal-1" data-days="4" data-gate="Hero of the Village">
+              <td><button class="trk-sel" type="button" aria-pressed="false">First</button></td>
+              <td>The white horse</td>
+              <td>4 days, <em>Hero of the Village</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-1"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the First Seal as done</span></label></td>
+            </tr>
+            <tr data-stage="seal-2" data-days="4" data-gate="Hidden in the Depths">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Second</button></td>
+              <td>The red horse</td>
+              <td>4 days, <em>Hidden in the Depths</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-2"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Second Seal as done</span></label></td>
+            </tr>
+            <tr data-stage="seal-3" data-days="4" data-gate="A Balanced Diet">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Third</button></td>
+              <td>The black horse</td>
+              <td>4 days, <em>A Balanced Diet</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-3"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Third Seal as done</span></label></td>
+            </tr>
+            <tr data-stage="seal-4" data-days="4" data-gate="Sneak 100">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Fourth</button></td>
+              <td>The pale horse</td>
+              <td>4 days, <em>Sneak 100</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-4"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Fourth Seal as done</span></label></td>
+            </tr>
+            <tr data-stage="seal-5" data-days="4">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Fifth</button></td>
+              <td>The souls under the altar</td>
+              <td>4 days</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-5"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Fifth Seal as done</span></label></td>
+            </tr>
+            <tr data-stage="seal-6" data-days="5">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Sixth</button></td>
+              <td>A great earthquake, and the heavens rolled up</td>
+              <td>5 days</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-6"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Sixth Seal as done</span></label></td>
+            </tr>
+            <tr data-stage="seal-7" data-moves>
+              <td><button class="trk-sel" type="button" aria-pressed="false">Seventh</button></td>
+              <td>Silence</td>
+              <td>Moves on by itself</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="seal-7"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Seventh Seal as done</span></label></td>
+            </tr>
           </tbody>
         </table>
         <h3>The Seven Trumpets</h3>
-        <table class="req-table data stages">
+        <table class="req-table data stages" data-series="The Seven Trumpets" data-noun="Trumpet">
           <thead>
-            <tr><th>Stage</th><th>What happens</th><th>Before the next</th></tr>
+            <tr><th>Stage</th><th>What happens</th><th>Before the next</th><th>Done</th></tr>
           </thead>
           <tbody>
-            <tr><td>First</td><td>Hail and fire</td><td>6 days, <em>Cover Me in Debris</em></td></tr>
-            <tr><td>Second</td><td>The sea turns to blood</td><td>6 days, <em>The End... Again...</em></td></tr>
-            <tr><td>Third</td><td>Wormwood falls, and waters turn bitter</td><td>Moves on by itself</td></tr>
-            <tr><td>Fourth</td><td>The sun, moon and stars are darkened. Villagers refuse anyone without the Mark.</td><td>6 days, <em>Sky’s the Limit</em></td></tr>
-            <tr><td>Fifth</td><td>The pit opens, and the locusts come</td><td>6 days, <em>Bring Home the Beacon</em></td></tr>
-            <tr><td>Sixth</td><td>The horsemen</td><td>6 days, <em>Postmortal</em></td></tr>
-            <tr><td>Seventh</td><td>The temple is opened</td><td>6 days, <em>Monsters Hunted</em></td></tr>
+            <tr data-stage="trumpet-1" data-days="6" data-gate="Cover Me in Debris">
+              <td><button class="trk-sel" type="button" aria-pressed="false">First</button></td>
+              <td>Hail and fire</td>
+              <td>6 days, <em>Cover Me in Debris</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-1"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the First Trumpet as done</span></label></td>
+            </tr>
+            <tr data-stage="trumpet-2" data-days="6" data-gate="The End... Again...">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Second</button></td>
+              <td>The sea turns to blood</td>
+              <td>6 days, <em>The End... Again...</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-2"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Second Trumpet as done</span></label></td>
+            </tr>
+            <tr data-stage="trumpet-3" data-moves>
+              <td><button class="trk-sel" type="button" aria-pressed="false">Third</button></td>
+              <td>Wormwood falls, and waters turn bitter</td>
+              <td>Moves on by itself</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-3"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Third Trumpet as done</span></label></td>
+            </tr>
+            <tr data-stage="trumpet-4" data-days="6" data-gate="Sky’s the Limit">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Fourth</button></td>
+              <td>The sun, moon and stars are darkened. Villagers refuse anyone without the Mark.</td>
+              <td>6 days, <em>Sky’s the Limit</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-4"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Fourth Trumpet as done</span></label></td>
+            </tr>
+            <tr data-stage="trumpet-5" data-days="6" data-gate="Bring Home the Beacon">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Fifth</button></td>
+              <td>The pit opens, and the locusts come</td>
+              <td>6 days, <em>Bring Home the Beacon</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-5"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Fifth Trumpet as done</span></label></td>
+            </tr>
+            <tr data-stage="trumpet-6" data-days="6" data-gate="Postmortal">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Sixth</button></td>
+              <td>The horsemen</td>
+              <td>6 days, <em>Postmortal</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-6"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Sixth Trumpet as done</span></label></td>
+            </tr>
+            <tr data-stage="trumpet-7" data-days="6" data-gate="Monsters Hunted">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Seventh</button></td>
+              <td>The temple is opened</td>
+              <td>6 days, <em>Monsters Hunted</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="trumpet-7"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Seventh Trumpet as done</span></label></td>
+            </tr>
           </tbody>
         </table>
         <h3>The Seven Vials</h3>
-        <table class="req-table data stages">
+        <table class="req-table data stages" data-series="The Seven Vials" data-noun="Vial">
           <thead>
-            <tr><th>Stage</th><th>What happens</th><th>Before the next</th></tr>
+            <tr><th>Stage</th><th>What happens</th><th>Before the next</th><th>Done</th></tr>
           </thead>
           <tbody>
-            <tr><td>First</td><td>Sores</td><td>5 days</td></tr>
-            <tr><td>Second</td><td>The sea</td><td>5 days</td></tr>
-            <tr><td>Third</td><td>The rivers</td><td>5 days, <em>Two by Two</em></td></tr>
-            <tr><td>Fourth</td><td>The sun scorches</td><td>5 days</td></tr>
-            <tr><td>Fifth</td><td>Darkness</td><td>5 days, <em>Beaconator</em></td></tr>
-            <tr><td>Sixth</td><td>The Euphrates dries up, and Armageddon is shown</td><td>5 days</td></tr>
-            <tr><td>Seventh</td><td>Giant hail, and the last battle</td><td>Nothing. This is the last.</td></tr>
+            <tr data-stage="vial-1" data-days="5">
+              <td><button class="trk-sel" type="button" aria-pressed="false">First</button></td>
+              <td>Sores</td>
+              <td>5 days</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-1"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the First Vial as done</span></label></td>
+            </tr>
+            <tr data-stage="vial-2" data-days="5">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Second</button></td>
+              <td>The sea</td>
+              <td>5 days</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-2"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Second Vial as done</span></label></td>
+            </tr>
+            <tr data-stage="vial-3" data-days="5" data-gate="Two by Two">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Third</button></td>
+              <td>The rivers</td>
+              <td>5 days, <em>Two by Two</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-3"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Third Vial as done</span></label></td>
+            </tr>
+            <tr data-stage="vial-4" data-days="5">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Fourth</button></td>
+              <td>The sun scorches</td>
+              <td>5 days</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-4"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Fourth Vial as done</span></label></td>
+            </tr>
+            <tr data-stage="vial-5" data-days="5" data-gate="Beaconator">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Fifth</button></td>
+              <td>Darkness</td>
+              <td>5 days, <em>Beaconator</em></td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-5"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Fifth Vial as done</span></label></td>
+            </tr>
+            <tr data-stage="vial-6" data-days="5">
+              <td><button class="trk-sel" type="button" aria-pressed="false">Sixth</button></td>
+              <td>The Euphrates dries up, and Armageddon is shown</td>
+              <td>5 days</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-6"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Sixth Vial as done</span></label></td>
+            </tr>
+            <tr data-stage="vial-7" data-last>
+              <td><button class="trk-sel" type="button" aria-pressed="false">Seventh</button></td>
+              <td>Giant hail, and the last battle</td>
+              <td>Nothing. This is the last.</td>
+              <td><label class="trk-tick"><input class="trk-check" type="checkbox" value="vial-7"><span class="trk-box" aria-hidden="true"></span><span class="trk-sr">Mark the Seventh Vial as done</span></label></td>
+            </tr>
           </tbody>
         </table>
 
