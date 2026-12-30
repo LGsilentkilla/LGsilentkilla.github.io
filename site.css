@@ -364,6 +364,7 @@ h2 {
 }
 
 .page-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   text-decoration: none;
@@ -679,7 +680,7 @@ footer .legal a + a { margin-left: 0.15rem; }
 .foot-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
 
 /* A Try it badge on cards with an interactive demo, and a short hint in a page head */
-.tag.try { margin-left: 0.4rem; padding: 0.05rem 0.5rem 0.1rem; border: 1px solid rgba(217, 180, 106, 0.5); border-radius: 999px; color: var(--gold); letter-spacing: 0.1em; }
+.tag.try { position: absolute; top: 1.15rem; right: 1.15rem; margin: 0; padding: 0.05rem 0.5rem 0.1rem; border: 1px solid rgba(217, 180, 106, 0.5); border-radius: 999px; color: var(--gold); letter-spacing: 0.1em; }
 .page-head .head-hint { max-width: 60ch; margin: 1rem 0 0; color: var(--gold); font-size: 0.92rem; }
 .page-head .head-hint strong { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .skip, .dl-top { transition: none; } }
