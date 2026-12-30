@@ -23,8 +23,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/site.css?v=6">
+  <link rel="stylesheet" href="/sanctuary.css?v=1">
   <script src="/embers.js?v=3" defer></script>
   <script src="/nav.js?v=2" defer></script>
+  <script src="/sanctuary.js?v=1" defer></script>
 </head>
 <body>
 
@@ -113,6 +115,23 @@
             <span class="tag">Counterfeit</span>
             <h3>Profanum</h3>
             <p>The Marked make one the same way, with Brimstone corners. It promises refuge, and it lies.</p>
+          </div>
+        </div>
+
+        <div class="sn-demo">
+          <div class="sn-stage">
+            <canvas class="sn-map" width="288" height="288" aria-hidden="true"></canvas>
+            <div class="sn-grid" role="group" aria-label="Sanctuary map, 11 rows by 11 columns. Pick two cells to place two Holy Stone."></div>
+          </div>
+          <div class="sn-bar">
+            <div class="sn-text">
+              <p class="sn-say" role="status" aria-live="polite">Click a grass cell to place the first Holy Stone.</p>
+              <p class="sn-hint">One cell is 8 blocks. Use two opposite corners, up to 64 blocks a side. You can have five sanctuaries.</p>
+            </div>
+            <div class="sn-side">
+              <span class="sn-count">Sanctuaries: 0 of 5</span>
+              <button class="sn-reset" type="button" disabled>Reset</button>
+            </div>
           </div>
         </div>
 
