@@ -169,7 +169,8 @@
     gateEl.classList.toggle('has-gate', !!st.gate);
     if (announce) {
       var daysText = hasDays ? fmtDays(Math.round(st.days * m * 100)) + ' at ×' + fmtMult(m) : noneEl.textContent;
-      sayEl.textContent = st.label + ': ' + st.what + '. Day count: ' + daysText + '. Advancement gate: ' + gateText + '.';
+      var stop = /[.!?]$/.test(st.what) ? ' ' : '. ';
+      sayEl.textContent = st.label + ': ' + st.what + stop + 'Day count: ' + daysText + '. Advancement gate: ' + gateText + '.';
     }
   }
 
@@ -187,7 +188,7 @@
       var head = document.querySelector('.site-header');
       var top = (head ? head.getBoundingClientRect().bottom : 0) + 8;
       if (r.top < top || r.bottom > window.innerHeight) {
-        box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        box.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
       }
     }
   }
