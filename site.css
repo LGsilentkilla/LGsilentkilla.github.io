@@ -674,7 +674,7 @@ footer .legal a + a { margin-left: 0.15rem; }
 }
 
 /* The footer menu */
-.foot-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.05rem; max-width: 640px; margin: 1rem auto 0.35rem; overflow: visible; font-size: 0.85rem; }
+.foot-nav { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.05rem; max-width: 640px; margin: 1rem auto 0.35rem; overflow: visible; font-size: 0.85rem; }
 .foot-nav a { padding: 0.1rem 0; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .foot-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .foot-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
