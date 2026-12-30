@@ -1,5 +1,5 @@
 /* The Seal of the Pit scene on the World page.
-   A sealed spawner holds sixteen creatures back. Click the lever to lift the
+   A sealed spawner holds sixteen zombies back. Click the lever to lift the
    seal, and all sixteen come out at once. Click it again to seal them in. */
 (function () {
   'use strict';
@@ -23,33 +23,36 @@
   IMG.eyes.src = '/images/mobs/the_possessed_eyes.png';
   IMG.seal.src = '/images/items/seal_of_the_pit.png';
 
-  var LABEL_OFF = 'Lever, off. Sixteen creatures are held in the spawner. Press to lift the seal.';
-  var LABEL_ON = 'Lever, on. Sixteen creatures are out. Press to seal the spawner again.';
-  var SAY_OPEN = 'The seal breaks, and all sixteen creatures come out at once.';
-  var SAY_SHUT = 'The spawner is off again. The seal holds sixteen creatures inside.';
+  var LABEL_OFF = 'Lever, off. Sixteen zombies are held in the spawner. Press to lift the seal.';
+  var LABEL_ON = 'Lever, on. Sixteen zombies are out. Press to seal the spawner again.';
+  var SAY_OPEN = 'The seal breaks, and all sixteen zombies come out at once.';
+  var SAY_SHUT = 'The spawner is off again. The seal holds sixteen zombies inside.';
 
   var OFF_ROT = -0.5, ON_ROT = 2.15;
   var OUT_TRAVEL = 0.5, IN_TRAVEL = 0.4;
   var OUT_DUR = 0.62, IN_DUR = 0.48, SEAL_AT = 0.26;
 
-  // One floor spot and one look for each of the sixteen creatures.
+  // A spawner holds one kind of creature. Here it holds zombies.
+  var KIND = 'zombie';
+
+  // One floor spot and one look for each of the sixteen zombies.
   var CREW = [
-    { k: 'skeleton', x: 34, y: 134, yaw: 0.4 },
-    { k: 'possessed', x: 88, y: 124, yaw: 0.25 },
-    { k: 'zombie', x: 150, y: 138, yaw: 0.1 },
-    { k: 'possessed', x: 330, y: 130, yaw: -0.25 },
-    { k: 'skeleton', x: 392, y: 138, yaw: -0.4 },
-    { k: 'zombie', x: 446, y: 126, yaw: -0.3 },
-    { k: 'zombie', x: 44, y: 188, yaw: 0.45 },
-    { k: 'skeleton', x: 104, y: 180, yaw: 0.3 },
-    { k: 'possessed', x: 160, y: 198, yaw: 0.15 },
-    { k: 'skeleton', x: 326, y: 192, yaw: -0.3 },
-    { k: 'zombie', x: 386, y: 184, yaw: -0.35 },
-    { k: 'possessed', x: 440, y: 194, yaw: -0.45 },
-    { k: 'possessed', x: 100, y: 238, yaw: 0.2 },
-    { k: 'zombie', x: 182, y: 246, yaw: 0.05 },
-    { k: 'skeleton', x: 300, y: 244, yaw: -0.1 },
-    { k: 'zombie', x: 378, y: 236, yaw: -0.2 }
+    { x: 34, y: 134, yaw: 0.4 },
+    { x: 88, y: 124, yaw: 0.25 },
+    { x: 150, y: 138, yaw: 0.1 },
+    { x: 330, y: 130, yaw: -0.25 },
+    { x: 392, y: 138, yaw: -0.4 },
+    { x: 446, y: 126, yaw: -0.3 },
+    { x: 44, y: 188, yaw: 0.45 },
+    { x: 104, y: 180, yaw: 0.3 },
+    { x: 160, y: 198, yaw: 0.15 },
+    { x: 326, y: 192, yaw: -0.3 },
+    { x: 386, y: 184, yaw: -0.35 },
+    { x: 440, y: 194, yaw: -0.45 },
+    { x: 100, y: 238, yaw: 0.2 },
+    { x: 182, y: 246, yaw: 0.05 },
+    { x: 300, y: 244, yaw: -0.1 },
+    { x: 378, y: 236, yaw: -0.2 }
   ];
   var N = CREW.length;
   var DOUT = [], DIN = [], i;
@@ -339,16 +342,16 @@
 
   // Use the 3D mob renderer from holymobs.js on the floor of this scene.
   function drawMob(c, x, y, yaw, sc, moving) {
-    var m = window.HWM, tex = IMG[c.k], pose, model;
+    var m = window.HWM, tex = IMG[KIND], pose, model;
     if (!m || !tex || !tex.complete || !tex.naturalWidth) return;
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
     ctx.ellipse(x, y + 1, 18 * sc, 5 * sc, 0, 0, 6.283);
     ctx.fill();
-    if (c.k === 'zombie') {
+    if (KIND === 'zombie') {
       model = m.ZOM;
       pose = m.poseZombie(ambT, moving, false);
-    } else if (c.k === 'skeleton') {
+    } else if (KIND === 'skeleton') {
       model = m.SKEL;
       pose = m.poseSkeleton(ambT);
     } else {
@@ -356,7 +359,7 @@
       pose = m.posePossessed(ambT, moving);
     }
     ctx.imageSmoothingEnabled = false;
-    m.draw(ctx, 4, model, pose, tex, c.k === 'possessed' ? IMG.eyes : null, x / 4, y / 4, yaw, sc, 0);
+    m.draw(ctx, 4, model, pose, tex, KIND === 'possessed' ? IMG.eyes : null, x / 4, y / 4, yaw, sc, 0);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = false;
   }
