@@ -220,6 +220,7 @@
       st.check.checked = false;
     });
     save();
+    drawTotals();
     selectStage(firstOpen(), {});
     sayEl.textContent = 'Progress reset. No stages are ticked.';
   });
