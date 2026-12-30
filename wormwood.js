@@ -1,7 +1,8 @@
 /* Signs in the sky on the Alchemy page, and what they bring.
    Wormwood: a star hangs in the header. Press it and it falls (Revelation 8:10-11), and bitter water rises
    down both sides of the page. A log thrown in makes the water sweet again (Exodus 15:25).
-   The burning mountain: press it and it falls into the sea (Revelation 8:8), and blood floods the screen.
+   The burning mountain: press it and it falls into the sea (Revelation 8:8), and blood rises down both sides
+   of the page.
    A Purification Cross waits at the side of the screen. Drag it into the blood, or into the bitter water,
    and it is made clean. */
 (function () {
@@ -22,9 +23,12 @@
     return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
   }
 
-  /* Wormwood: a white-hot stone in a green-gold fire, its tail streaming back along (dx, dy). */
-  function star(c, x, y, r, dx, dy, t) {
-    var a = [[7.5, 2.3, '180, 220, 110', 0.05], [5.0, 1.7, '200, 230, 120', 0.07], [3.2, 1.2, '242, 174, 72', 0.10], [2.0, 0.9, '255, 240, 180', 0.12]];
+  /* Wormwood: a white-hot stone in a green-gold fire, its tail streaming back along (dx, dy).
+     With red set, the same star burns in red: the blood meteor. */
+  function star(c, x, y, r, dx, dy, t, red) {
+    var a = red
+      ? [[7.5, 2.3, '200, 34, 22', 0.05], [5.0, 1.7, '236, 62, 32', 0.07], [3.2, 1.2, '255, 122, 52', 0.10], [2.0, 0.9, '255, 226, 190', 0.12]]
+      : [[7.5, 2.3, '180, 220, 110', 0.05], [5.0, 1.7, '200, 230, 120', 0.07], [3.2, 1.2, '242, 174, 72', 0.10], [2.0, 0.9, '255, 240, 180', 0.12]];
     c.globalCompositeOperation = 'lighter';
     for (var i = 0; i < a.length; i++) {
       var len = r * a[i][0] * (1 + 0.08 * Math.sin(t * 9 + i * 2));
@@ -41,136 +45,16 @@
     for (var by = -n; by <= n; by++) for (var bx = -n; bx <= n; bx++) {
       if (bx * bx + by * by > n * n * 0.95) continue;
       var front = -(bx * dx + by * dy) / n, h = hash(bx + 40, by + 90);
-      c.fillStyle = front + h * 0.5 > 0.75 ? '#fffbee' : front + h * 0.6 > 0.25 ? '#e2f6b4' : h > 0.55 ? '#8fae48' : '#4a5a26';
+      c.fillStyle = red
+        ? (front + h * 0.5 > 0.75 ? '#fff4de' : front + h * 0.6 > 0.25 ? '#ffb684' : h > 0.55 ? '#c83a22' : '#56100c')
+        : (front + h * 0.5 > 0.75 ? '#fffbee' : front + h * 0.6 > 0.25 ? '#e2f6b4' : h > 0.55 ? '#8fae48' : '#4a5a26');
       c.fillRect(Math.round(x + bx), Math.round(y + by), 1, 1);
     }
   }
 
-  /* The blood meteor, as it looks in the game: a white-hot rock with a crown of fire, a straight pillar of
-     light into the sea, and bolts of lightning around it (the Second Trumpet, Revelation 8:8). */
-  function fireball(c, x, y, r, t) {
-    var g = [[4.8, '170, 32, 16', 0.10], [3.4, '228, 70, 26', 0.15], [2.5, '255, 128, 44', 0.22], [1.8, '255, 196, 92', 0.32], [1.15, '255, 246, 206', 0.55]];
-    c.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < g.length; i++) {
-      var rr = r * g[i][0] * (1 + 0.07 * Math.sin(t * 9 + i * 1.7));
-      var rad = c.createRadialGradient(x, y, 0, x, y, rr);
-      rad.addColorStop(0, 'rgba(' + g[i][1] + ',' + g[i][2] + ')');
-      rad.addColorStop(0.45, 'rgba(' + g[i][1] + ',' + (g[i][2] * 0.45).toFixed(3) + ')');
-      rad.addColorStop(1, 'rgba(' + g[i][1] + ',0)');
-      c.fillStyle = rad;
-      c.beginPath();
-      c.arc(x, y, rr, 0, 7);
-      c.fill();
-    }
-    c.globalCompositeOperation = 'source-over';
-    var n = Math.max(5, Math.round(r * 1.6)), hot = Math.floor(t * 6);
-    for (var by = -n; by <= n; by++) for (var bx = -n; bx <= n; bx++) {
-      var d = Math.sqrt(bx * bx + by * by), a = Math.atan2(by, bx);
-      var edge = r * (1 + 0.2 * Math.sin(a * 3 + 0.7) + 0.12 * Math.sin(a * 5 - 1.1) + 0.07 * Math.sin(a * 7 + t * 3));
-      var lick = a + 1.05; if (lick > Math.PI) lick -= 6.283; if (lick < -Math.PI) lick += 6.283;   /* a flame crown toward the upper right */
-      if (lick > -0.55 && lick < 0.55) edge *= 1 + 0.5 * Math.cos(lick * 2.85) * (0.75 + 0.15 * Math.sin(t * 7));
-      if (d > edge) continue;
-      var k = d / edge, span = Math.max(2, r * 0.5);
-      var f = Math.sin((bx * 0.82 + by * 0.48) / span + t * 0.5) + Math.sin((by * 0.86 - bx * 0.4) / span + 1.3), col;
-      if (k < 0.46) col = f > 0.2 ? '#fffdf0' : '#fff4c2';
-      else if (k < 0.7) col = f > 0.45 ? '#ffe890' : f > -0.35 ? '#ffd264' : '#ffb347';
-      else if (k < 0.86) col = f > 0 ? '#ffa53e' : '#f26e26';
-      else col = hash(bx + 40, by + 90) > 0.5 ? '#ffb347' : '#e8562a';
-      if (hash(bx + 7, by + 11 + hot) > 0.9) col = '#fffbe8';
-      c.fillStyle = col;
-      c.fillRect(Math.round(x + bx), Math.round(y + by), 1, 1);
-    }
-  }
-
-  /* a jagged bolt of lightning, flickering with time */
-  function bolt(c, x0, y0, x1, y1, seed, t, w) {
-    var slot = Math.floor(t * 12);
-    if (hash(seed, slot) < 0.25) return;
-    var segs = 14, nx = -(y1 - y0), ny = x1 - x0, len = Math.sqrt(nx * nx + ny * ny) || 1, amp = len * 0.085, px = x0, py = y0;
-    c.globalCompositeOperation = 'lighter';
-    for (var i = 1; i <= segs; i++) {
-      var f = i / segs, taper = Math.sin(f * Math.PI), j = i === segs ? 0 : (hash(seed * 31 + i * 7, slot) - 0.5) * 2 * amp * (0.35 + 0.65 * taper);
-      var jx = x1 * f + x0 * (1 - f) + nx / len * j, jy = y1 * f + y0 * (1 - f) + ny / len * j;
-      var steps = Math.max(1, Math.round(Math.sqrt((jx - px) * (jx - px) + (jy - py) * (jy - py))));
-      for (var s = 0; s <= steps; s++) {
-        var mx = Math.round(px + (jx - px) * s / steps), my = Math.round(py + (jy - py) * s / steps);
-        c.fillStyle = 'rgba(255, 200, 110, 0.16)';
-        c.fillRect(mx - 1, my - 1, w + 2, w + 2);
-        c.fillStyle = 'rgba(255, 250, 226, 0.92)';
-        c.fillRect(mx, my, w, w);
-      }
-      px = jx; py = jy;
-    }
-    c.globalCompositeOperation = 'source-over';
-  }
-
-  /* a pillar of pale light, straight down into the sea */
-  function beam(c, x, y0, y1, w, t) {
-    if (y1 - y0 < 2) return;
-    y0 = Math.round(y0); y1 = Math.round(y1);
-    var wide = Math.max(4, Math.round(w * 3.2 * (1 + 0.1 * Math.sin(t * 11)) + 2)), core = Math.max(2, Math.round(w * 1.4));
-    c.globalCompositeOperation = 'lighter';
-    var g = c.createLinearGradient(0, y0, 0, y1);
-    g.addColorStop(0, 'rgba(255, 232, 150, 0.5)');
-    g.addColorStop(0.45, 'rgba(255, 240, 178, 0.42)');
-    g.addColorStop(1, 'rgba(255, 218, 130, 0.24)');
-    c.fillStyle = g;
-    c.fillRect(Math.round(x) - Math.floor(wide / 2), y0, wide, y1 - y0);
-    g = c.createLinearGradient(0, y0, 0, y1);
-    g.addColorStop(0, 'rgba(255, 252, 224, 0.95)');
-    g.addColorStop(0.5, 'rgba(255, 246, 190, 0.88)');
-    g.addColorStop(1, 'rgba(255, 228, 150, 0.6)');
-    c.fillStyle = g;
-    c.fillRect(Math.round(x) - Math.floor(core / 2), y0, core, y1 - y0);
-    c.globalCompositeOperation = 'source-over';
-  }
-
-  /* a ring on the sea where the meteor struck */
-  function ripple(c, x, y, r, a) {
-    if (a <= 0) return;
-    var steps = Math.max(48, Math.round(r * 2.8));
-    for (var i = 0; i < steps; i++) {
-      var an = i / steps * Math.PI * 2, px = Math.round(x + Math.cos(an) * r), py = Math.round(y + Math.sin(an) * r * 0.5);
-      c.fillStyle = 'rgba(255, 196, 186,' + (a * 0.3).toFixed(3) + ')';
-      c.fillRect(px, py - 1, 2, 3);
-      c.fillStyle = 'rgba(255, 234, 224,' + (a * 0.85).toFixed(3) + ')';
-      c.fillRect(px, py, 2, 1);
-    }
-  }
-
-  /* the meteor hanging in the header: a long beam, thin bolts falling around it, rings on the sea, and the white-hot rock */
+  /* the blood meteor hanging in the header: the Wormwood star's shape in red fire, with no bolts and no beam */
   function meteorIdle(c, x, y, r, t) {
-    beam(c, x, y - r * 3.3, y + r * 4.25, 1.25, t);
-    ripple(c, x, y + r * 4.2, r * 1.95, 0.85);
-    ripple(c, x, y + r * 4.2, r * 0.85, 0.95);
-    bolt(c, x - r * 2.0, y - r * 3.4, x - r * 1.55, y + r * 3.85, 3, t, 1);
-    bolt(c, x + r * 2.45, y - r * 3.7, x + r * 2.0, y + r * 3.75, 5, t, 1);
-    bolt(c, x + r * 2.25, y + r * 1.15, x + r * 3.45, y + r * 2.5, 8, t, 1);
-    bolt(c, x - r * 1.85, y - r * 0.5, x - r * 3.05, y + r * 0.9, 11, t, 1);
-    fireball(c, x + r * 0.6, y, r, t);
-  }
-
-  /* the meteor falling: a tail of fire, the pillar of light below, and lightning all around */
-  function meteorFly(c, x, y, r, dx, dy, t, H) {
-    var a = [[4.2, 2.4, '206, 46, 24', 0.05], [3.2, 1.8, '250, 100, 34', 0.08], [2.3, 1.3, '255, 178, 72', 0.12], [1.5, 0.85, '255, 240, 190', 0.14]];
-    c.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < a.length; i++) {
-      var len = r * a[i][0] * (1 + 0.05 * Math.sin(t * 9 + i * 2));
-      for (var k = 16; k >= 0; k--) {
-        var f = k / 16, w = r * a[i][1] * (1 - f * 0.9), sway = Math.sin(t * 6 - f * 5 + i) * r * 0.25 * f;
-        c.fillStyle = 'rgba(' + a[i][2] + ',' + (a[i][3] * (1 - f)).toFixed(3) + ')';
-        c.beginPath();
-        c.arc(x + dx * len * f - dy * sway, y + dy * len * f + dx * sway, Math.max(0.5, w), 0, 7);
-        c.fill();
-      }
-    }
-    c.globalCompositeOperation = 'source-over';
-    beam(c, x, y + r * 0.4, H, Math.max(1.4, r * 0.28), t);
-    bolt(c, x - r * 2.2, y - r * 4.0, x - r * 2.7, y + r * 3.3, 11, t, 1);
-    bolt(c, x + r * 2.5, y - r * 3.8, x + r * 1.9, y + r * 3.5, 13, t, 1);
-    bolt(c, x - r * 3.5, y - r * 1.0, x - r * 4.3, y + r * 2.4, 17, t, 1);
-    bolt(c, x + r * 3.7, y - r * 1.4, x + r * 4.1, y + r * 2.2, 19, t, 1);
-    fireball(c, x, y, r, t);
+    star(c, x, y, r, 0.64, -0.77, t, true);
   }
 
   /* the star, waiting */
@@ -248,6 +132,7 @@
      fade 0..1: how far the clean water has gone from the screen. */
   function blood(level, t, pure, fade) {
     var d = img.data, sc0 = reduce ? 0 : Math.floor(t * 9), top0 = H - level * (H + 22);
+    var wide = side(), right = document.documentElement.clientWidth / PX;
     var keep = fade ? Math.max(0, 1 - fade) : 1, aHi = Math.round(255 * keep), aLo = Math.round(251 * keep);
     var px = 0, py = 0, r2 = 0, rIn = 0, rOut = 0;
     if (pure) {
@@ -262,10 +147,14 @@
     for (i = 0; i < H; i++) { var q = 0.6 + 1.9 * Math.sin(i * 0.046 - t * 0.8); swy[i] = Math.sin(q); cwy[i] = Math.cos(q); }
     d.fill(0);
     for (var x = 0; x < W; x++) {
+      var in0 = Math.min(x, right - 1 - x);
+      if (in0 < 0 || in0 > wide + 4) continue;
       var top = top0 + 3 * Math.sin(x * 0.3 + t * 2) + 2 * Math.sin(x * 0.11 - t * 1.3);
       var y0 = top > 0 ? Math.floor(top) : 0, dx = x - px, dx2 = dx * dx;
       var c1 = (x >> 1) + (sc0 >> 1), c2 = (x >> 2) + 31, c3 = (x >> 2) + 7, wx = swx[x], wx2 = cwx[x];
       for (var y = y0; y < H; y++) {
+        var edge = wide - in0 + (wide > 8 ? 2.6 : 0.8) * Math.sin(y * 0.11 + t * 1.1 + (x > W / 2 ? 2 : 0));
+        if (edge < 0) continue;
         var col, i4 = (y * W + x) * 4, w = wx * swy[y] + wx2 * cwy[y];
         if (pure) {
           var dy = y - py, dd = dx2 + dy * dy;
@@ -358,7 +247,7 @@
     say('<span>“And as it were a great mountain burning with fire was cast into the sea.” Revelation 8:8</span>', 'blood');
   }
 
-  /* the blood has covered the screen: the Cross comes to the side */
+  /* the blood stands at the sides: the Cross comes to the side */
   function bloodFull() {
     go('full');
     showCross('Purification Cross. Drag it into the blood, or press to drop it in.', 'Drag into the blood');
@@ -430,7 +319,7 @@
       ic.clearRect(0, 0, 48, 48);
       star(ic, 19, 30 + (reduce ? 0 : Math.sin(t * 1.3)), 4.5, 0.64, -0.77, reduce ? 0 : t);
       mc.clearRect(0, 0, 96, 96);
-      meteorIdle(mc, 42, 40 + (reduce ? 0 : Math.sin(t * 1.1 + 1) * 1.4), 10.5, reduce ? 0 : t);
+      meteorIdle(mc, 38, 60 + (reduce ? 0 : Math.sin(t * 1.3) * 1.4), 9, reduce ? 0 : t);
       return;
     }
     var tt = reduce ? 0 : t;
@@ -464,14 +353,13 @@
     if (state === 'rockfall') {
       var rf = Math.min(1, s / 1.35), re = rf * rf, rdx = from[0] - to[0], rdy = from[1] - to[1], rl = Math.sqrt(rdx * rdx + rdy * rdy) || 1;
       sc.clearRect(0, 0, W, H);
-      meteorFly(sc, from[0] - rdx * re, from[1] - rdy * re, 6 + 5.5 * rf, rdx / rl, rdy / rl, t, H);
+      star(sc, from[0] - rdx * re, from[1] - rdy * re, 5 + 5 * re, rdx / rl, rdy / rl, t, true);
       if (rf >= 1) hitRock();
       return;
     }
     if (state === 'flood') {
       var fl = reduce ? 1 : Math.min(1, s / 3.4);
       blood(1 - Math.pow(1 - fl, 2), tt, null, 0);
-      if (!reduce) ripple(sc, to[0], to[1], 10 + s * 96, Math.max(0, 1 - s / 2.4));
       if (s < 1.2 && !reduce) {                       /* a deep red light where it struck, never a white flash */
         var rr = 24 + s * 110, gg = sc.createRadialGradient(to[0], to[1], 0, to[0], to[1], rr);
         gg.addColorStop(0, 'rgba(236, 60, 44,' + 0.6 * (1 - s / 1.2) + ')');

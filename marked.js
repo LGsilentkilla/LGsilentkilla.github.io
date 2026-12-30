@@ -66,6 +66,61 @@
     }
   }
 
+  /* Bone ribs and spikes at the sides, rising out of the fire */
+  var RIBS = [[0.105, -1, 34], [0.895, 1, 34], [0.3, 1, 22], [0.7, -1, 22]];
+  var SPIKES = [[0.045, 30, 5], [0.2, 22, 4], [0.35, 30, 5], [0.655, 28, 5], [0.8, 24, 4], [0.955, 32, 5]];
+
+  function bone(x, y, col) {
+    ctx.fillStyle = col;
+    ctx.fillRect(x, y, 1, 1);
+  }
+
+  function drawRibs(t) {
+    var base = H - 1;
+    for (var n = 0; n < RIBS.length; n++) {
+      var cx = Math.round(W * RIBS[n][0]), dir = RIBS[n][1], hgt = RIBS[n][2];
+      var lean = Math.sin(t * 1.4 + n * 1.7) * 0.6;
+      for (var y = 0; y <= hgt; y++) {
+        var bx = Math.round(cx + Math.sin(y / hgt * 2.1 + n) * dir * 1.4 + lean * y / hgt);
+        var low = y < 12;
+        bone(bx, base - y, low ? '#ffb264' : '#e2ad76');
+        bone(bx + 1, base - y, low ? '#b04c24' : '#8f5232');
+        if (hash(bx + 3, base - y + n) > 0.88) bone(bx, base - y, '#ffe6be');
+      }
+      for (var r = 0; r < 4; r++) {
+        var ay = Math.round(hgt * (0.26 + r * 0.16));
+        var len = Math.round(hgt * (0.46 - r * 0.06));
+        var rise = Math.round(hgt * (0.28 - r * 0.04));
+        for (var i = 0; i <= len; i++) {
+          var a = i / len;
+          var px = Math.round(cx + dir * (len * a + Math.sin(a * Math.PI) * 0.8));
+          var py = Math.round(base - ay - Math.sin(a * Math.PI * 0.85) * rise + a * a * rise * 0.85);
+          var lowR = base - py < 12, thick = a < 0.62 ? 2 : 1;
+          bone(px, py, lowR ? '#ffb264' : ((i + r) % 3 === 0 ? '#ffe2b2' : '#e2ad76'));
+          if (thick > 1) bone(px + 1, py, lowR ? '#a8421e' : '#8d5030');
+        }
+      }
+    }
+  }
+
+  function drawSpikes(t) {
+    var base = H - 1;
+    for (var s = 0; s < SPIKES.length; s++) {
+      var x0 = Math.round(W * SPIKES[s][0]), hgt = SPIKES[s][1], bw = SPIKES[s][2];
+      var sway = Math.sin(t * 1.8 + s * 2.3) * 0.8;
+      for (var y = 0; y < hgt; y++) {
+        var k = y / hgt, half = Math.max(0.5, (bw * (1 - k) + 0.6) / 2);
+        var cxp = x0 + Math.round(sway * k + Math.sin(k * 2.6 + s) * 0.9);
+        for (var dx = -Math.ceil(half); dx <= Math.ceil(half); dx++) {
+          if (Math.abs(dx) > half + 0.15) continue;
+          var col = y < 9 ? (dx <= 0 ? '#ffa24e' : '#a53c1e') : (dx < 0 ? '#f4c98f' : dx === 0 ? '#c98852' : '#7c422a');
+          if (hash(x0 + dx + 13, y + s * 7) > 0.9) col = '#ffe8c0';
+          bone(cxp + dx, base - y, col);
+        }
+      }
+    }
+  }
+
   function draw(ms) {
     var t = ms / 1000, d = img.data, x, y, k, hh, hv, ci, col, q;
     d.fill(0);
@@ -85,6 +140,8 @@
       }
     }
     ctx.putImageData(img, 0, 0);
+    drawRibs(t);
+    drawSpikes(t);
     for (var i = 0; i < sparks.length; i++) {
       var p = sparks[i];
       if (!reduce) {
