@@ -4,7 +4,7 @@ var cv=null,g=null,dpr=1,raf=0,t0=0,on=false,started=false,cb=null,fired=false,v
 var castAt=-1,castT=0,splashed=false,curedP=false,skelP=false,castParts=[];
 var sh=null,glassEl=null,glassPlaced=false;
 var TS=2.72,J0=2.78,T1=3.92,T2A=4.48,T2B=5.5,T3A=5.98,T4A=7.15,T4B=8.35,B1=8.62,B2=9.84,FSC=3.4;
-var E_JUMP=1.95,E_LAND=2.65,E_BOUNCE=3.02,E_SCENE=3.66,E_BUILD=3.76,E_BUILT=5.31,E_PLACED=5.82,E_END=6.6,E_COVER=1.85;
+var E_JUMP=1.95,E_LAND=2.6,E_BOUNCE=2.92,E_WALK_END=3.92,E_SCENE=4.5,E_BUILD=4.62,E_BUILT=5.92,E_PLACED=6.37,E_LEAVE=8.25,E_GONE=9.3,E_END=9.65;
 var PHRASE='stripped to the bone and become skeletons';
 var wobA={el:null,at:-9,amp:0,sg:1},wobB={el:null,at:-9,amp:0,sg:1};
 var firedT1=false,firedT3=false,firedEL=false,lastStepA=-1,lastStepB=-1;
@@ -217,10 +217,53 @@ glassEl.setAttribute('aria-hidden','true');
 glassEl.style.cssText='position:absolute;inset:2px;z-index:2;pointer-events:none;border:1px solid rgba(214,232,255,0.34);border-radius:8px;background:linear-gradient(118deg,rgba(214,232,255,0) 9%,rgba(214,232,255,0.10) 10%,rgba(214,232,255,0.10) 16%,rgba(214,232,255,0) 17%),linear-gradient(118deg,rgba(214,232,255,0) 58%,rgba(214,232,255,0.08) 59%,rgba(214,232,255,0.08) 63%,rgba(214,232,255,0) 64%);box-shadow:inset 0 0 26px rgba(170,210,255,0.10),inset 0 0 0 1px rgba(255,255,255,0.06);';
 st.appendChild(glassEl);
 }
-function bldPose(now,moving,raise){
+function bldPose(now,moving,raise,waving){
 var sw=moving?Math.sin(now*10.5)*0.55:0;
+if(waving)return {body:[0.03,0,0.04],head:[0,0.18,0.05],armR:[-2.55,0,0.42+0.4*Math.sin(now*9)],armL:[-0.55,0,-0.3],legR:[sw,0,0],legL:[-sw,0,0]};
 var rx=-1-1.25*raise;
 return {body:[0.03,0,0],head:[0,0,0],armR:[rx,0,0.22+0.25*raise],armL:[rx,0,-0.22-0.25*raise],legR:[sw,0,0],legL:[-sw,0,0]};
+}
+function rr(x,y,w,h,r){
+g.beginPath();
+g.moveTo(x+r,y);
+g.lineTo(x+w-r,y);
+g.quadraticCurveTo(x+w,y,x+w,y+r);
+g.lineTo(x+w,y+h-r);
+g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+g.lineTo(x+r,y+h);
+g.quadraticCurveTo(x,y+h,x,y+h-r);
+g.lineTo(x,y+r);
+g.quadraticCurveTo(x,y,x+r,y);
+g.closePath();
+}
+function bubble(cx,topY,lines,alpha,tailX){
+if(alpha<=0.01)return;
+var i,w=0,tw,lh=20;
+g.setTransform(dpr,0,0,dpr,0,0);
+g.font='600 15px system-ui,sans-serif';
+for(i=0;i<lines.length;i++){tw=g.measureText(lines[i]).width;if(tw>w)w=tw;}
+w=Math.ceil(w)+30;
+var h=lines.length*lh+16;
+var x=Math.min(vw-w-8,Math.max(8,Math.round(cx-w/2))),y=Math.round(topY);
+g.save();
+g.globalAlpha=Math.min(1,alpha);
+g.fillStyle='rgba(13,11,22,0.94)';
+g.beginPath();
+g.moveTo(tailX-8,y+h-1);
+g.lineTo(tailX+8,y+h-1);
+g.lineTo(tailX+2,y+h+12);
+g.closePath();
+g.fill();
+rr(x,y,w,h,10);
+g.fill();
+g.strokeStyle='rgba(214,232,255,0.55)';
+g.lineWidth=1.5;
+g.stroke();
+g.fillStyle='#eef4ff';
+g.textBaseline='top';
+for(i=0;i<lines.length;i++)g.fillText(lines[i],x+15,y+9+i*lh);
+g.restore();
+g.setTransform(dpr,0,0,dpr,0,0);
 }
 function hardHat(x,y,sc){
 var u=4.08*sc;
@@ -324,7 +367,7 @@ var u=cast?(ms-castAt)/1000:0;
 if(u<0)u=0;
 var t=cast?castT:(ms-t0)/1000;
 var r=st.getBoundingClientRect();
-if(cast&&u>=E_COVER&&u<E_SCENE)drawCover(r);
+if(cast&&u<E_SCENE)drawCover(r);
 var clx=r.left+r.width*0.06,cly=r.bottom-r.height*0.16,crx=r.right-r.width*0.06,i,j;
 if(t<TS){
 g.save();
@@ -408,7 +451,13 @@ if(t>=T3A&&t<T4A){
 var sj=Math.floor((t-T3A)/0.27);
 if(sj!==lastStepB){lastStepB=sj;pressText(wobB,parEl,1.8,ms);}
 }
-}else if(!firedEL&&u>=E_LAND){firedEL=true;pressText(wobB,parEl,2.4,ms);}
+}else{
+if(!firedEL&&u>=E_LAND){firedEL=true;pressText(wobB,parEl,2.4,ms);}
+if(u>=E_BOUNCE&&u<E_WALK_END){
+var se2=Math.floor((u-E_BOUNCE)/0.25);
+if(se2!==lastStepB){lastStepB=se2;pressText(wobB,parEl,1.8,ms);}
+}
+}
 applyWobble(wobA,ms);
 applyWobble(wobB,ms);
 var pC=r.left+r.width*0.13,zC=r.right-r.width*0.13,gy=r.top+r.height*(46/52);
@@ -470,17 +519,22 @@ if(u>=0.72&&!curedP){curedP=true;spawnMorph(px,py,sc1,0,0.72);}
 if(u>=1.12&&!skelP){skelP=true;spawnMorph(zx,zy,sc2,1,1.12);}
 }
 if(cast){
-var cpx=B?B.left+B.width*0.26:vw*0.3,czx=B?B.left+B.width*0.78:vw*0.44;
+var eaX=B?B.left+B.width*0.2:vw*0.28,ezX=B?B.left+B.width*0.5:vw*0.38;
+var cpx=B?B.left+B.width*0.5:vw*0.34,czx=B?B.left+B.width*0.84:vw*0.46;
 var cpy=pbY,czy=pbY+2;
 if(u>=E_JUMP&&u<E_LAND){
-var e=ez((u-E_JUMP)/(E_LAND-E_JUMP)),ja=lp(150,190,e),jb=lp(170,220,e);
-px=lp(px,cpx,e);py=lp(py,cpy,e)-ja*Math.sin(Math.PI*e);sc1=lp(sc1,1.3,e);liftA=ja*Math.sin(Math.PI*e);
-zx=lp(zx,czx,e);zy=lp(zy,czy,e)-jb*Math.sin(Math.PI*e);sc2=lp(sc2,1.3,e);liftB=jb*Math.sin(Math.PI*e);
+var e=ez((u-E_JUMP)/(E_LAND-E_JUMP)),ja=lp(150,190,e),jb=lp(165,215,e);
+px=lp(px,eaX,e);py=lp(py,cpy,e)-ja*Math.sin(Math.PI*e);sc1=lp(sc1,1.3,e);liftA=ja*Math.sin(Math.PI*e);
+zx=lp(zx,ezX,e);zy=lp(zy,czy,e)-jb*Math.sin(Math.PI*e);sc2=lp(sc2,1.3,e);liftB=jb*Math.sin(Math.PI*e);
 }else if(u>=E_LAND&&u<E_BOUNCE){
 var bo=bounce2(u-E_LAND);
-px=cpx;py=cpy+bo;sc1=1.3;zx=czx;zy=czy+bo;sc2=1.3;liftA=-bo;liftB=-bo;
-}else if(u>=E_BOUNCE&&u<E_SCENE){
-var e=ez((u-E_BOUNCE)/(E_SCENE-E_BOUNCE)),ja=lp(90,130,e),jb=lp(100,145,e);
+px=eaX;py=cpy+bo;sc1=1.3;zx=ezX;zy=czy+bo;sc2=1.3;liftA=-bo;liftB=-bo;
+}else if(u>=E_BOUNCE&&u<E_WALK_END){
+var e=(u-E_BOUNCE)/(E_WALK_END-E_BOUNCE);
+px=lp(eaX,cpx,e);py=cpy;sc1=1.3;zx=lp(ezX,czx,e);zy=czy;sc2=1.3;
+walk=true;pc=nowS*2.7;
+}else if(u>=E_WALK_END&&u<E_SCENE){
+var e=ez((u-E_WALK_END)/(E_SCENE-E_WALK_END)),ja=lp(100,140,e),jb=lp(110,155,e);
 px=lp(cpx,sp.vx,e);py=lp(cpy,sp.gy,e)-ja*Math.sin(Math.PI*e);sc1=lp(1.3,1,e);liftA=ja*Math.sin(Math.PI*e);
 zx=lp(czx,sp.zx,e);zy=lp(czy,sp.gy,e)-jb*Math.sin(Math.PI*e);sc2=lp(1.3,1,e);liftB=jb*Math.sin(Math.PI*e);
 }
@@ -511,23 +565,25 @@ if(dmEl&&dmEl.style.transform!==dmT)dmEl.style.transform=dmT;
 var showMob=!cast||u<E_SCENE;
 if(M&&showMob){
 var shfA=1-Math.min(0.55,Math.max(0,liftA)/80),shfB=1-Math.min(0.55,Math.max(0,liftB)/80);
-if(curedP)mob('vil',px,py,sc1,M.poseVillager(nowS),shfA);
+if(curedP){var pv=M.poseVillager(nowS);if(walk&&fast){pv.legR=[Math.sin(pc*3.9)*0.55,0,0];pv.legL=[-Math.sin(pc*3.9)*0.55,0,0];}mob('vil',px,py,sc1,pv,shfA);}
 else mob('pos',px,py,sc1,ppP>0.01?M.posePossessedLunge(ppP):M.posePossessed(pc,walk),shfA);
-if(skelP)mob('skel',zx,zy,sc2,M.poseSkeleton(nowS),shfB);
+if(skelP){var ps=M.poseSkeleton(nowS);if(walk&&fast){ps.legR=[Math.sin(pc*3.9)*0.6,0,0];ps.legL=[-Math.sin(pc*3.9)*0.6,0,0];}mob('skel',zx,zy,sc2,ps,shfB);}
 else mob('zom',zx,zy,sc2,zzP>0.01?M.poseZombieLunge(zzP):M.poseZombie(pc,walk,false),shfB);
 }
-if(M&&cast&&u>=E_BUILD&&u<E_END){
-var bx1=r.left+r.width*0.8,bx0=r.right+70,bsc=1.15,bu2=4.08*bsc;
+if(M&&cast&&u>=E_BUILD&&u<E_GONE){
+var bx1=r.left+r.width*0.8,bx0=r.right+78,bsc=1.15,bu2=4.08*bsc;
 var mk=ez(Math.min(1,(u-E_BUILD)/(E_BUILT-E_BUILD)));
-var moving=u<E_BUILT;
-var bx=lp(bx0,bx1,mk);
+var bout=u>=E_LEAVE?ez(Math.min(1,(u-E_LEAVE)/(E_GONE-E_LEAVE))):0;
+var bx=lp(lp(bx0,bx1,mk),bx0,bout);
+var moving=u<E_BUILT||u>=E_LEAVE;
+var waving=u>=E_LEAVE;
 var raise=0;
-if(u>=E_BUILT)raise=ez(Math.min(1,(u-E_BUILT)/0.22));
-if(u>=E_PLACED+0.35)raise=lp(1,0.45,ez(Math.min(1,(u-E_PLACED-0.35)/0.4)));
+if(u>=E_BUILT&&u<E_LEAVE)raise=ez(Math.min(1,(u-E_BUILT)/0.2));
+if(u>=E_PLACED&&u<E_LEAVE)raise=lp(1,0.35,ez(Math.min(1,(u-E_PLACED-0.35)/0.4)));
 var bhop=0;
 if(u>=E_PLACED)bhop=-10*Math.abs(Math.sin((u-E_PLACED)*5.5))*Math.max(0,1-(u-E_PLACED)/0.6);
 var bshf=1-Math.min(0.55,Math.max(0,-bhop)/80);
-mob('bld',bx,gy+bhop,bsc,bldPose(nowS,moving,raise),bshf);
+mob('bld',bx,gy+bhop,bsc,bldPose(nowS,moving,raise,waving),bshf);
 if(u<E_PLACED){
 var pw0=44,ph0=58;
 var hx0=bx-pw0/2,hy0=gy+bhop-15*bu2-ph0/2+Math.sin(nowS*10.5)*2*(moving?1:0);
@@ -580,6 +636,19 @@ g.fillStyle=cp.c;
 g.fillRect(Math.round(cp.x+cp.vx*cu),Math.round(cp.y+cp.vy*cu+cp.g*cu*cu),cp.s,cp.s);
 }
 g.globalAlpha=1;
+}
+if(cast&&u>=E_PLACED&&u<E_GONE){
+var qx1=r.left+r.width*0.8,qx0=r.right+78,qbu=4.08*1.15;
+var qout=u>=E_LEAVE?ez(Math.min(1,(u-E_LEAVE)/(E_GONE-E_LEAVE))):0;
+var qbx=u<E_LEAVE?qx1:lp(qx1,qx0,qout);
+if(u<E_LEAVE+0.15){
+var qa1=Math.min(1,(u-E_PLACED)/0.18)*(u>E_LEAVE?Math.max(0,1-(u-E_LEAVE)/0.15):1);
+bubble(qbx,r.top-62,['No more smashing,','Remember to click on the holy water!'],qa1,qbx);
+}
+if(u>=E_LEAVE+0.2){
+var qa2=Math.min(1,(u-E_LEAVE-0.2)/0.15)*Math.max(0,Math.min(1,(E_END-u)/0.3));
+bubble(qbx,gy-36.7*qbu-56,['Goodbye!'],qa2,qbx);
+}
 }
 if(fl>0){
 g.fillStyle='rgba(244,248,255,'+fl.toFixed(3)+')';
@@ -638,6 +707,7 @@ skelP=false;
 castParts=[];
 glassPlaced=false;
 firedEL=false;
+lastStepB=-1;
 clearText();
 }
 function splash(){
